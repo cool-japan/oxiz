@@ -38,6 +38,9 @@ Thumbs.db
 
 # Python
 __pycache__/
+
+# Output of maturin (`--out dist`); without this line maturin packs its own output into the source distribution
+dist/
 *.py[cod]
 
 # Debug
