@@ -1,6 +1,6 @@
 # OxiZ TODO
 
-Last Updated: 2026-10-08
+Last Updated: 2026-12-31
 
 ---
 
@@ -29,15 +29,15 @@ Recounted at the 0.3.1 release (2026-07-31) directly from the checkboxes under "
 
 ---
 
-## Current Statistics (v0.3.4 - 2026-10-08, re-measured at release time)
+## Current Statistics (v0.3.5 - 2026-12-31, re-measured at release time)
 
-- **Rust Lines of Code (code)** (v0.3.4, 2026-10-08): 513,849 code lines across 1,443 files (tokei, `--exclude target`; 45,486 comment lines, 79,261 blanks)
-- **Total Rust Lines (with docs/tests)** (v0.3.4, 2026-10-08): 638,596 (grand total across all languages: 683,274 lines in 1,688 files)
-- **Tests** (v0.3.4, 2026-10-08): 11,036 (workspace, nextest, all-features, all passing; 27 skipped, 0 failures) plus 114 passing doc-tests (`cargo test --doc` over every workspace crate, `--all-features`, 0 failures; 28 ignored)
-- **Z3 Parity (extended suite, 170 benchmarks / 19 logics, against installed z3 4.15.4)** (v0.3.4, 2026-10-08): **170 Correct / 0 Wrong / 0 Inconclusive / 0 Timeout / 0 Error** — **100% of the differential parity suite**, with all 19 logic families at 100% Correct (AUFLIA 10/10, AUFLIRA 5/5, QF_ABV 5/5, QF_ALIA 5/5, QF_AUFBV 5/5, QF_AUFLIA 5/5, QF_NIRA 5/5, QF_UFLIA 5/5, QF_UFLRA 5/5, UFLIA 20/20, UFLRA 10/10, qf_a 10/10, qf_bv 15/15, qf_dt 10/10, qf_fp 12/12, qf_lia 16/16, qf_lra 16/16, qf_nia 1/1, qf_s 10/10 — see the tracked per-environment snapshot `bench/z3_parity/results.<os>-<arch>.json`; only `results.macos-aarch64.json` is currently in the tree, so the cross-environment agreement rule (every tracked snapshot must agree on every benchmark's verdict, differing only in timings) applies once a second snapshot exists rather than being exercised today; `results.json` itself is git-ignored scratch output of the last local run). Measured under the honest comparator, which never counts `Unknown` as a match, against a real `z3 4.15.4` binary; verified over three consecutive full runs on an idle machine plus a fourth run after the repeated-check-sat resource work. This is a claim about this benchmark suite — **not** a blanket claim of 100% Z3 compatibility as a general property. Closed in 0.3.1: the last quantified-logic gaps (`AUFLIA` 7→10/10, `UFLIA` 14→20/20, `UFLRA` 5→10/10) via MBQI finite-range quantifier expansion (AUFLIA), Skolem witness synthesis + CEGAR (UFLIA), and symbolic model certification over Reals + quasi-macro detection (UFLRA); the three former 60s timeouts now solve in ~1ms. Grew 168→170 in 0.3.3: two new symbolic-`RoundingMode` QF_FP benchmarks (`qf_fp` 10/10→12/12); no verdict moved on any of the 168 pre-existing benchmarks, and none of the fifteen SMT-LIB soundness fixes from the 0.3.3 issue-tracker sweep are visible in this suite (a curated suite already at 100% cannot show a soundness gain — see the Issue-tracker intake section).
-- **Workspace Crates** (v0.3.4, 2026-10-08, `cargo metadata`): 18 members (17 default-members; `oxiz-py` is excluded because it needs maturin, and `fuzz` is a separate harness outside the workspace)
+- **Rust Lines of Code (code)** (v0.3.5, 2026-12-31): 514,018 code lines across 1,445 files (tokei, `--exclude target`; 45,471 comment lines, 79,275 blanks)
+- **Total Rust Lines (with docs/tests)** (v0.3.5, 2026-12-31): 638,764 (grand total across all languages: 683,509 lines in 1,691 files)
+- **Tests** (v0.3.5, 2026-12-31): 11,039 (workspace, nextest, all-features, all passing; 27 skipped, 0 failures) plus 114 passing doc-tests (`cargo test --doc` over every workspace crate, `--all-features`, 0 failures; 28 ignored)
+- **Z3 Parity (extended suite, 170 benchmarks / 19 logics, against installed z3 4.15.4)** (v0.3.5, 2026-12-31): **170 Correct / 0 Wrong / 0 Inconclusive / 0 Timeout / 0 Error** — **100% of the differential parity suite**, with all 19 logic families at 100% Correct (AUFLIA 10/10, AUFLIRA 5/5, QF_ABV 5/5, QF_ALIA 5/5, QF_AUFBV 5/5, QF_AUFLIA 5/5, QF_NIRA 5/5, QF_UFLIA 5/5, QF_UFLRA 5/5, UFLIA 20/20, UFLRA 10/10, qf_a 10/10, qf_bv 15/15, qf_dt 10/10, qf_fp 12/12, qf_lia 16/16, qf_lra 16/16, qf_nia 1/1, qf_s 10/10 — see the tracked per-environment snapshot `bench/z3_parity/results.<os>-<arch>.json`; only `results.macos-aarch64.json` is currently in the tree, so the cross-environment agreement rule (every tracked snapshot must agree on every benchmark's verdict, differing only in timings) applies once a second snapshot exists rather than being exercised today; `results.json` itself is git-ignored scratch output of the last local run). Measured under the honest comparator, which never counts `Unknown` as a match, against a real `z3 4.15.4` binary; verified over three consecutive full runs on an idle machine plus a fourth run after the repeated-check-sat resource work. This is a claim about this benchmark suite — **not** a blanket claim of 100% Z3 compatibility as a general property. Closed in 0.3.1: the last quantified-logic gaps (`AUFLIA` 7→10/10, `UFLIA` 14→20/20, `UFLRA` 5→10/10) via MBQI finite-range quantifier expansion (AUFLIA), Skolem witness synthesis + CEGAR (UFLIA), and symbolic model certification over Reals + quasi-macro detection (UFLRA); the three former 60s timeouts now solve in ~1ms. Grew 168→170 in 0.3.3: two new symbolic-`RoundingMode` QF_FP benchmarks (`qf_fp` 10/10→12/12); no verdict moved on any of the 168 pre-existing benchmarks, and none of the fifteen SMT-LIB soundness fixes from the 0.3.3 issue-tracker sweep are visible in this suite (a curated suite already at 100% cannot show a soundness gain — see the Issue-tracker intake section).
+- **Workspace Crates** (v0.3.5, 2026-12-31, `cargo metadata`): 18 members (17 default-members; `oxiz-py` is excluded because it needs maturin, and `fuzz` is a separate harness outside the workspace)
 - **todo!/unimplemented! macros**: 0 outside test code (all Rust crates)
-- **Clippy Warnings**: 0 (`cargo clippy --workspace --all-targets --all-features`, clean in both dev and release profiles; `clippy::unwrap_used` denied in all 18 workspace members (v0.3.4, 2026-10-08))
+- **Clippy Warnings**: 0 (`cargo clippy --workspace --all-targets --all-features`, and again with default features; `clippy::unwrap_used` denied in all 18 workspace members (v0.3.5, 2026-12-31))
 - **Rustdoc / cargo-deny**: `cargo doc` clean under `-D warnings`; `cargo deny check bans` clean
 - **Largest File**: 1,997 lines (`oxiz-solver/src/solver/tests.rs`) — all files under 2,000 lines; largest non-test file is 1,995 lines (`oxiz-solver/src/solver/theory_manager.rs`)
 - **Toolchain**: cargo/rustc 1.95.0
@@ -291,8 +291,8 @@ Refreshed for v0.3.3 (2026-08-26). The v0.3.0-era entries (hot-path profiling, p
 ---
 
 **Status**: Under active development — not a general production-readiness claim (see README.md, "Not a General Production-Readiness Claim")
-**Current Version**: v0.3.4 (2026-10-08)
-**Tests**: 11,036 passing (all-features, 27 skipped) + 114 doc-tests | **LoC**: 513,849 code (638,596 total) | **Files**: 1,443 | **Clippy**: 0 warnings
+**Current Version**: v0.3.5 (released 2026-12-31)
+**Tests**: 11,039 passing (all-features, 27 skipped) + 114 doc-tests | **LoC**: 514,018 code (638,764 total) | **Files**: 1,445 | **Clippy**: 0 warnings
 **Z3 Parity**: 170/170 Correct on the extended 19-logic differential suite (0 Wrong / 0 Inconclusive / 0 Timeout / 0 Error, honest comparator vs z3 4.15.4)
 **Next Milestone**: v0.4.0 - JIT specialization and the remaining completeness gaps (see "(b) Deliberately deferred capabilities (with reasons)")
 **Long-term Goal**: v1.0.0 - Industry-Ready SMT Solver (Target: Q4 2026)

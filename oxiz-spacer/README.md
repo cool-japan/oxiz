@@ -4,7 +4,7 @@ Property Directed Reachability (PDR/IC3) engine for OxiZ - Horn clause solving.
 
 | Metric | Value |
 |:-------|:------|
-| Version | 0.3.4 |
+| Version | 0.3.5 |
 | Status | Stable |
 | Tests | 226 passing |
 | Rust LoC | 13,009 (28 files) |

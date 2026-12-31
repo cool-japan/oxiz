@@ -5,6 +5,8 @@
 
 use super::delta::DeltaRational;
 use super::simplex::{LinExpr, Simplex, VarId};
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_rational::Rational64;
 use num_traits::Zero;
 

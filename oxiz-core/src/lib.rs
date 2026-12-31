@@ -3,7 +3,7 @@
 //! This crate provides the foundational types and traits for the OxiZ SMT solver:
 //! - Arena-allocated terms with efficient [`TermId`] references
 //! - Sort system for type checking
-//! - SMT-LIB2 parser and printer (requires `std` feature)
+//! - SMT-LIB2 parser and printer
 //! - Tactic framework for preprocessing and simplification (requires `std` feature)
 //! - Rewrite system for term transformations
 //!
@@ -97,16 +97,19 @@ mod reserved;
 // === Always-available modules (no_std compatible) ===
 pub mod ast;
 pub mod config;
+pub mod ematching;
 pub mod error;
 pub mod error_context;
 pub mod error_recovery;
 pub mod error_utils;
 pub mod literal;
 pub mod lockfree;
+pub mod model;
 #[cfg(feature = "profiling")]
 pub mod profiling;
 pub mod rewrite;
 pub mod simplification;
+pub mod smtlib;
 pub mod sort;
 pub mod theories;
 pub mod traits;
@@ -120,15 +123,9 @@ pub mod datalog;
 #[cfg(feature = "std")]
 pub mod diagnostics;
 #[cfg(feature = "std")]
-pub mod ematching;
-#[cfg(feature = "std")]
-pub mod model;
-#[cfg(feature = "std")]
 pub mod qe;
 #[cfg(feature = "std")]
 pub mod resource;
-#[cfg(feature = "std")]
-pub mod smtlib;
 #[cfg(feature = "std")]
 pub mod statistics;
 #[cfg(feature = "std")]
@@ -197,7 +194,6 @@ pub use alloc::{
 };
 
 // Model exports
-#[cfg(feature = "std")]
 pub use model::{
     EvalCache, EvalResult, FuncEntry, FuncInterp, ImplicantConfig, ImplicantExtractor, Model,
     ModelCompletion, ModelCompletionConfig, ModelEvaluator, PrimeImplicant, Value, ValueFactory,

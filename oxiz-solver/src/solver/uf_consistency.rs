@@ -33,9 +33,10 @@
 //! [1]`, `(h y) = [2]` over `x, y ∈ [0, 5]` printed `x = y = 0` beside `h`
 //! constantly `[1]` on every build since `c4b04b7`.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::sort::SortKind;
-use rustc_hash::FxHashMap;
 
 use super::Solver;
 use super::array_refinement::ArrayRefinementStep;

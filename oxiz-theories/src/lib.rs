@@ -97,6 +97,10 @@ pub mod fp;
 pub mod fp_interval_prop;
 pub mod hashcons;
 pub(crate) mod lru_cache;
+pub mod nl_eval;
+pub mod nl_ground_reduce;
+pub mod nl_repair_search;
+pub mod nl_witness;
 pub mod pb;
 pub mod propagation;
 #[cfg(feature = "std")]
@@ -117,21 +121,13 @@ pub mod wmaxsat;
 // === std-only modules ===
 #[cfg(feature = "std")]
 pub mod checking;
-#[cfg(feature = "std")]
-pub mod nl_eval;
-#[cfg(feature = "std")]
-pub mod nl_ground_reduce;
-#[cfg(feature = "std")]
-pub mod nl_repair_search;
-#[cfg(feature = "std")]
-pub mod nl_witness;
 /// Nonlinear arithmetic via the `oxiz-nlsat` cell-decomposition core.
 ///
 /// Gated on `nlsat` (which implies `std`) rather than on `std` alone: this is
 /// the only module in the crate that reaches the `oxiz-nlsat` dependency, so
 /// it is also the only one a build that drops that dependency has to lose.
 /// Its neighbours above — `nl_eval`, `nl_ground_reduce`, `nl_repair_search` —
-/// are self-contained and stay available in every `std` build.
+/// are self-contained and stay available in every build.
 #[cfg(feature = "nlsat")]
 pub mod nlsat;
 #[cfg(feature = "std")]

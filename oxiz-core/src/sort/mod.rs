@@ -508,7 +508,7 @@ impl SortManager {
         let key = self.interner.get_or_intern(name);
         let param_spurs: smallvec::SmallVec<[crate::interner::Spur; 2]> = params
             .iter()
-            .map(|p| self.interner.get_or_intern(*p))
+            .map(|p| self.interner.get_or_intern(p))
             .collect();
 
         self.parametric_defs.insert(

@@ -74,7 +74,7 @@ impl Context {
                 }
                 c if c.is_whitespace() && depth == 0 => {
                     if !current.is_empty() {
-                        tokens.push(std::mem::take(&mut current));
+                        tokens.push(core::mem::take(&mut current));
                     }
                 }
                 c => current.push(c),
@@ -221,8 +221,8 @@ impl Context {
                     }
                 }
                 [head, domain, range] if head.as_str() == "Array" => Ok(SortExprStep::Array {
-                    domain_expr: std::mem::take(domain),
-                    range_expr: std::mem::take(range),
+                    domain_expr: core::mem::take(domain),
+                    range_expr: core::mem::take(range),
                 }),
                 // A compound form the sort printer never emits.  This used
                 // to fall back to `Bool` silently — a silently wrong sort

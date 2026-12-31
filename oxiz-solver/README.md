@@ -2,7 +2,7 @@
 
 Main CDCL(T) SMT solver orchestration for OxiZ.
 
-**Version**: 0.3.4 | **Status**: Stable | **Tests**: 2,510 passing | **LoC**: 80,325 code in `src/` (194 files) | **Public API**: 1,637 items (recorded at 0.3.1)
+**Version**: 0.3.5 | **Status**: Stable | **Tests**: 2,513 passing | **LoC**: 80,391 code in `src/` (194 files) | **Public API**: 1,637 items (recorded at 0.3.1)
 
 ## Overview
 

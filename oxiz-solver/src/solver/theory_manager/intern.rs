@@ -9,6 +9,8 @@
 //! `impl TheoryManager<'_>` reopened here rather than in the parent file).
 
 use super::TheoryManager;
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_traits::ToPrimitive;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use smallvec::SmallVec;

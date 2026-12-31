@@ -19,6 +19,8 @@
 //! [`Solver::settings_changed`]**, and the fingerprint additionally carries the
 //! settings by value so a future setter that forgets is still caught.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_theories::arithmetic::ArithSolver;
 

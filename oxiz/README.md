@@ -6,7 +6,7 @@ Next-Generation SMT Solver in Pure Rust
 [![Documentation](https://docs.rs/oxiz/badge.svg)](https://docs.rs/oxiz)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/cool-japan/oxiz/blob/main/LICENSE)
 
-> **Version**: 0.3.4 | **Status**: Meta-crate | **Tests**: 25
+> **Version**: 0.3.5 | **Status**: Meta-crate | **Tests**: 25
 
 ## About
 
@@ -33,21 +33,21 @@ Add OxiZ to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-oxiz = "0.3.4"  # Default: std + core solver
+oxiz = "0.3.5"  # Default: std + core solver
 ```
 
 With specific features:
 
 ```toml
 [dependencies]
-oxiz = { version = "0.3.4", features = ["nlsat", "optimization"] }
+oxiz = { version = "0.3.5", features = ["nlsat", "optimization"] }
 ```
 
 All features:
 
 ```toml
 [dependencies]
-oxiz = { version = "0.3.4", features = ["full"] }
+oxiz = { version = "0.3.5", features = ["full"] }
 ```
 
 ### Basic Usage
@@ -87,7 +87,7 @@ match solver.check(&mut tm) {
 
 | Feature | Description | Default |
 |---------|-------------|---------|
-| `std` | Standard library support (core solver requires this for SMT-LIB2 parsing) | ✓ |
+| `std` | Standard library support. The solver and the SMT-LIB2 front end also build without it; proofs, tactics, the Z3-compatible API and timeouts need it | ✓ |
 | `nlsat` | Nonlinear real arithmetic (implies `std`) | |
 | `optimization` | MaxSMT and optimization (implies `std`) | |
 | `spacer` | CHC solver for verification (implies `std`) | |

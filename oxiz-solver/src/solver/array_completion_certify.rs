@@ -111,11 +111,12 @@
 //! only interprets an array whose index and element sorts are both already
 //! pinned.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::interner::Spur;
 use oxiz_core::smtlib::reserved_name;
 use oxiz_core::sort::{SortId, SortKind};
-use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::array_axioms::CONST_ARRAY_FUNC;
 use super::model_eval::EvalOutcome;

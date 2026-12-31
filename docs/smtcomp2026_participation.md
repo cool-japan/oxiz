@@ -8,10 +8,10 @@ This document invites researchers, developers, and the broader formal methods co
 
 OxiZ is a high-performance, pure Rust implementation of a full-featured SMT (Satisfiability Modulo Theories) solver. It is developed as part of the COOLJAPAN open-source ecosystem and is designed to match — and ultimately surpass — the capabilities of state-of-the-art solvers such as Z3, while offering the safety, reproducibility, and ergonomics that Rust uniquely provides.
 
-**Key facts about OxiZ (v0.3.4):**
+**Key facts about OxiZ (v0.3.5):**
 
 - Honest, non-fabricated parity against a real `z3` 4.15.4 binary across **19 SMT-LIB logic families** (170 benchmark instances, `bench/z3_parity`): **170/170 Correct, 0 Wrong, 0 Inconclusive, 0 Timeout, 0 Error** on the extended 19-logic / 170-benchmark differential suite under the honest comparator (`Unknown` never counts as a match). All 19 logic families are at 100% of this differential parity suite — a claim scoped to the suite, not a blanket "100% Z3 compatibility"; see [`README.md`](../README.md#z3-parity-differential-suite-results-honest-comparator-️) for the full per-logic breakdown and known gaps
-- **11,036 unit tests** passing, 27 skipped (`cargo nextest run --workspace --all-features`) across all crates, plus 114 doc-tests
+- **11,039 unit tests** passing, 27 skipped (`cargo nextest run --workspace --all-features`) across all crates, plus 114 doc-tests
 - Zero unsafe C/C++ dependencies — pure Rust from end to end
 - Proof-producing: generates DRAT, Alethe, LFSC, Coq, Lean, and Isabelle certificates
 - Supports Craig interpolation and Spacer/PDR for model checking workloads
@@ -231,6 +231,6 @@ The OxiZ project is grateful to the SMT-COMP organizers for maintaining an open 
 
 ---
 
-*OxiZ — COOLJAPAN OU (Team Kitasan)*
+*OxiZ — COOLJAPAN OU (Team KitaSan)*
 *Repository: [https://github.com/cool-japan/oxiz](https://github.com/cool-japan/oxiz)*
 *Competition contact: open an issue with tag `[SMT-COMP 2026]`*

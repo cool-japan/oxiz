@@ -555,7 +555,7 @@ impl ArithSolver {
         let mut vars: Vec<VarId> = self
             .var_to_term
             .iter()
-            .filter(|term| self.is_integer || self.int_terms.contains(term))
+            .filter(|term| self.is_integer || self.int_terms.contains(*term))
             .filter_map(|term| self.term_to_var.get(term).copied())
             .collect();
         vars.sort_unstable();

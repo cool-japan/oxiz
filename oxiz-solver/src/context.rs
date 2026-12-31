@@ -4,9 +4,7 @@
 use crate::prelude::*;
 use crate::solver::{Solver, SolverResult};
 use oxiz_core::ast::{TermId, TermKind, TermManager};
-#[cfg(feature = "std")]
 use oxiz_core::error::Result;
-#[cfg(feature = "std")]
 use oxiz_core::smtlib::{Command, parse_script};
 use oxiz_core::sort::SortId;
 #[cfg(feature = "std")]
@@ -29,7 +27,6 @@ mod rounding_mode;
 
 /// Constructor/selector registration for `(declare-datatype(s) ..)`. Split into
 /// a child module so this file stays under the 2000-line policy limit.
-#[cfg(feature = "std")]
 mod declare_datatype;
 
 /// Binary proof-log serialisation for `check_sat`. Split into a child module so
@@ -600,7 +597,6 @@ impl Context {
     }
 
     /// Format assertions as SMT-LIB2
-    #[cfg(feature = "std")]
     pub fn format_assertions(&self) -> String {
         if self.assertions.is_empty() {
             return "()".to_string();
@@ -778,7 +774,7 @@ impl Context {
             "all-statistics" => self.get_statistics(),
             "name" => "(:name \"oxiz\")".to_string(),
             "version" => format!("(:version \"{}\")", env!("CARGO_PKG_VERSION")),
-            "authors" => "(:authors \"COOLJAPAN OU (Team Kitasan)\")".to_string(),
+            "authors" => "(:authors \"COOLJAPAN OU (Team KitaSan)\")".to_string(),
             "error-behavior" => "(:error-behavior continued-execution)".to_string(),
             // Why the last check returned `unknown` (the honesty net's reason
             // where it took a `sat` back), or "not applicable".
@@ -837,7 +833,6 @@ impl Context {
     /// though not necessarily minimal, unsatisfiable set (a superset of a minimal
     /// core is still unsatisfiable).  Returns an error S-expression when the last
     /// result was not `unsat`, and `()` when the last check used no assumptions.
-    #[cfg(feature = "std")]
     #[must_use]
     pub fn get_unsat_assumptions(&self) -> String {
         if self.last_result != Some(SolverResult::Unsat) {
@@ -898,7 +893,8 @@ impl Context {
         )
     }
 
-    /// Return the raw solver statistics (crate-internal use only).
+    /// Return the raw solver statistics (for [`crate::z3_compat`]).
+    #[cfg(feature = "std")]
     #[must_use]
     pub(crate) fn raw_statistics(&self) -> &crate::solver::Statistics {
         self.solver.get_statistics()
@@ -1011,7 +1007,8 @@ impl Context {
             .check_with_assumptions(assumptions, &mut self.terms)
     }
 
-    /// Return the unsat core from the last check (crate-internal use only).
+    /// Return the unsat core from the last check (for [`crate::z3_compat`]).
+    #[cfg(feature = "std")]
     #[must_use]
     pub(crate) fn get_unsat_core_raw(&self) -> Option<&crate::solver::UnsatCore> {
         self.solver.get_unsat_core()
@@ -1039,7 +1036,6 @@ impl Context {
     /// [`consequences_restore_state`]) followed by the Z3-shaped
     /// `((=> (and A) lit) ...)` implication list, or a single
     /// `unsat`/`unknown`/error line.
-    #[cfg(feature = "std")]
     fn get_consequences(&mut self, assumptions: &[TermId], variables: &[TermId]) -> Vec<String> {
         let bool_sort = self.terms.sorts.bool_sort;
         // Every assumption and queried variable must be Boolean-sorted.
@@ -1143,7 +1139,6 @@ impl Context {
     /// unsupported sort expression.  The latter used to resolve silently to
     /// `Bool`, mis-sorting the declared symbol and corrupting every
     /// model/value answer that mentioned it.
-    #[cfg(feature = "std")]
     pub fn execute_script(&mut self, script: &str) -> Result<Vec<String>> {
         let commands = parse_script(script, &mut self.terms)?;
         let mut output = Vec::new();
@@ -1324,21 +1319,8 @@ impl Context {
                 }
                 Command::GetUnsatAssumptions => {
                     // Report the failed assumptions from the most recent
-                    // `check-sat-assuming` that returned `unsat`.  The printer
-                    // used by `get_unsat_assumptions` is `std`-only, so under
-                    // `no_std` we answer with an honest error S-expression
-                    // rather than silently emitting nothing.
-                    #[cfg(feature = "std")]
-                    {
-                        output.push(self.get_unsat_assumptions());
-                    }
-                    #[cfg(not(feature = "std"))]
-                    {
-                        output.push(
-                            "(error \"get-unsat-assumptions requires the std feature\")"
-                                .to_string(),
-                        );
-                    }
+                    // `check-sat-assuming` that returned `unsat`.
+                    output.push(self.get_unsat_assumptions());
                 }
                 Command::GetValue { terms, keys } => {
                     output.push(self.format_get_value(&terms, &keys));
@@ -1474,7 +1456,6 @@ impl Context {
 /// * `Unsat` — contradicts the opening `sat` of the same assumption set, so
 ///   the two checks disagree and neither may be published as a verdict.  That
 ///   is precisely `unknown`, and nothing is cached.
-#[cfg(feature = "std")]
 fn consequences_restore_state(restore: SolverResult) -> (&'static str, Option<SolverResult>) {
     match restore {
         SolverResult::Sat => ("sat", Some(SolverResult::Sat)),

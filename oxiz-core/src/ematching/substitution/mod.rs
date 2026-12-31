@@ -254,10 +254,9 @@ impl SubstitutionCache {
 
     /// Hash a substitution for caching
     fn hash_substitution(&self, subst: &Substitution) -> u64 {
-        use crate::prelude::hash_map::DefaultHasher;
         use core::hash::{Hash, Hasher};
 
-        let mut hasher = DefaultHasher::new();
+        let mut hasher = DefaultHasher::default();
 
         // Sort bindings for consistent hashing
         let mut bindings: Vec<_> = subst.iter().map(|(&k, &v)| (k.into_inner(), v)).collect();

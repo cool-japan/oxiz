@@ -32,7 +32,8 @@
 //! instantiation and the axiom passes call [`Solver::encode`] directly on
 //! ground lemmas.
 
-use rustc_hash::FxHashSet;
+#[allow(unused_imports)]
+use crate::prelude::*;
 
 use oxiz_core::ast::get_children;
 

@@ -200,6 +200,11 @@ pub(super) struct FunctionMacro {
 /// Parser state
 pub struct Parser<'a> {
     pub(super) lexer: Lexer<'a>,
+    /// Nesting depth of the term being parsed. [`Parser::parse_term`] is
+    /// re-entered for terms inside attributes, and shares it.
+    pub(super) term_depth: u32,
+    /// Nesting depth of the sort being parsed.
+    pub(super) sort_depth: u32,
     pub(super) manager: &'a mut TermManager,
     /// Variable bindings (for let expressions)
     pub(super) bindings: FxHashMap<String, TermId>,
@@ -284,6 +289,8 @@ impl<'a> Parser<'a> {
     pub fn new(input: &'a str, manager: &'a mut TermManager) -> Self {
         Self {
             lexer: Lexer::new(input),
+            term_depth: 0,
+            sort_depth: 0,
             manager,
             bindings: FxHashMap::default(),
             constants: FxHashMap::default(),
@@ -386,6 +393,8 @@ impl<'a> Parser<'a> {
     pub fn with_recovery(input: &'a str, manager: &'a mut TermManager) -> Self {
         Self {
             lexer: Lexer::new(input),
+            term_depth: 0,
+            sort_depth: 0,
             manager,
             bindings: FxHashMap::default(),
             constants: FxHashMap::default(),

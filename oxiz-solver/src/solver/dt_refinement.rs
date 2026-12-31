@@ -39,8 +39,9 @@
 //! adds at least one lemma no earlier round added, and the rounds are charged
 //! to the array refinement's round budget, so the loop is bounded.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
-use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::Solver;
 use super::array_refinement::ArrayRefinementStep;

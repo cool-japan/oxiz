@@ -67,11 +67,12 @@
 //! — past that size the round is not affordable anyway, and the refinement it
 //! feeds is itself gated on the first solve having been fast.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_rational::Rational64;
 use num_traits::ToPrimitive;
 use oxiz_core::ast::TermId;
 use oxiz_theories::arithmetic::{LinExpr, Simplex, SimplexOptStatus, VarId};
-use rustc_hash::FxHashMap;
 
 use super::types::{ArithConstraintType, ParsedArithConstraint};
 

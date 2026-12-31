@@ -5,6 +5,8 @@
 //! They recursively encode BV-sorted terms into a [`BvSolver`]'s bit-blasted
 //! circuits so the embedded SAT solver can reason about them.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_theories::bv::BvSolver;
 

@@ -1,18 +1,9 @@
-//! The reserved-symbol helpers, in the one module that is compiled with and
-//! without the `std` feature.
+//! The reserved-symbol helpers.
 //!
-//! This is the `no_std`-reachable home of `ARRAY_EXT_WITNESS_PREFIX`,
-//! `ARRAY_OFF_CHAIN_PREFIX`, `RESERVED_PREFIX`, `reserved_name` and
-//! `is_reserved_tag`.  They are defined here, and not in `smtlib`, because
-//! `smtlib` is `std`-only while `ast` -- which mints its Skolem constants
-//! through `reserved_name` -- is not.  `smtlib` re-exports all five, so every
-//! `oxiz_core::smtlib::<item>` path is unchanged and each definition (and each
-//! string constant) still exists exactly once.
-//!
-//! Only `RESERVED_PREFIX` and `reserved_name` are used without `std`.  The other
-//! three are compiled with `std` only: their one way out of this crate is the
-//! `smtlib` re-export, and a `pub` item of a private module that a `no_std`
-//! build never reaches is dead code there.
+//! They are defined here, and not in `smtlib`, because `ast` mints its Skolem
+//! constants through `reserved_name`.  `smtlib` re-exports all five, so every
+//! `oxiz_core::smtlib::<item>` path works and each definition (and each string
+//! constant) exists exactly once.
 
 #[cfg(not(feature = "std"))]
 use crate::prelude::String;
@@ -32,7 +23,6 @@ use crate::prelude::String;
 /// shape of the current lemma set.
 ///
 /// [`CONST_ARRAY_FUNC`]: crate::smtlib::CONST_ARRAY_FUNC
-#[cfg(feature = "std")]
 pub const ARRAY_EXT_WITNESS_PREFIX: &str = "\\oxiz.ext!";
 
 /// Name prefix of the *off-chain Skolem index* the array theory mints for an
@@ -48,7 +38,6 @@ pub const ARRAY_EXT_WITNESS_PREFIX: &str = "\\oxiz.ext!";
 /// while the prefix was `!oxiz!off!` (`!` is a legal simple-symbol character,
 /// so the name was spellable).  The backslash is what makes it unspellable in
 /// both SMT-LIB 2.6 symbol forms at once.
-#[cfg(feature = "std")]
 pub const ARRAY_OFF_CHAIN_PREFIX: &str = "\\oxiz.off!";
 
 /// The one prefix every solver-internal symbol carries.
@@ -125,7 +114,6 @@ pub fn reserved_name(tag: &str, suffix: &str) -> String {
 /// assert!(!is_reserved_tag(&sk, "skf"));
 /// assert!(!is_reserved_tag("skew", "sk"));
 /// ```
-#[cfg(feature = "std")]
 #[must_use]
 pub fn is_reserved_tag(name: &str, tag: &str) -> bool {
     name.strip_prefix(RESERVED_PREFIX)

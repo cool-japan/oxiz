@@ -41,11 +41,12 @@
 //! value equals the default is dropped, so the printed interpretation carries
 //! no redundant `store`.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_bigint::BigInt;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::smtlib::reserved_name;
 use oxiz_core::sort::{SortId, SortKind};
-use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::{
     CERTIFICATE_CONFLICT_BUDGET, Combinations, Goal, const_array, is_literal,

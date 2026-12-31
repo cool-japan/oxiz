@@ -25,6 +25,8 @@
 //! ("Efficient algorithms for clause-learning SAT solvers", 2004).
 
 use crate::literal::Var;
+#[allow(unused_imports)]
+use crate::prelude::*;
 
 /// Sentinel meaning "no such neighbour" in [`Link`]'s `prev`/`next` fields.
 /// Using a packed `u32` array (rather than `Option<Var>`) keeps a decision's

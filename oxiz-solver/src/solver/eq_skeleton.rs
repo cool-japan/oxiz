@@ -90,7 +90,8 @@
 //! constants in one class sharing a witness and constants in different classes
 //! getting different ones.
 
-use rustc_hash::FxHashSet;
+#[allow(unused_imports)]
+use crate::prelude::*;
 
 use oxiz_core::sort::SortKind;
 

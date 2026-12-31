@@ -7,6 +7,8 @@
 //! limit; it is the same `impl BvSolver` block.
 
 use super::BvSolver;
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermManager};
 use oxiz_sat::{Lit, Var};
 

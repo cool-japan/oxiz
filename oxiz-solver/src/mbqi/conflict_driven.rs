@@ -154,7 +154,7 @@ impl ConflictScores {
     /// Apply decay to all scores on restart.
     pub fn decay_on_restart(&mut self) {
         for score in self.scores.values_mut() {
-            *score = ((*score as f64) * self.decay_factor).round() as u32;
+            *score = libm::round((*score as f64) * self.decay_factor) as u32;
         }
     }
 

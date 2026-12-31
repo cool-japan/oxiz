@@ -18,7 +18,7 @@ use num_rational::Rational64;
 use num_traits::{One, ToPrimitive, Zero};
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 // The NIA-over-LP relaxation engine. Note the path: `arithmetic::nla` is
-// `std`-gated, unlike `oxiz_theories::nlsat` below, so this import needs no
+// not gated, unlike `oxiz_theories::nlsat` below, so this import needs no
 // `cfg` and the engine is present in every build this file compiles in.
 use oxiz_theories::arithmetic::nla::{self, NlaConfig, NlaVerdict};
 use oxiz_theories::nl_eval::{Interpretation, holds_under};
@@ -118,7 +118,7 @@ impl Solver {
     /// The cell-decomposition step below is compiled out — it is the only
     /// caller of `oxiz_theories::nlsat`, which is the only route to the
     /// `oxiz-nlsat` crate. Everything else in this function is unchanged. The
-    /// three components under it are `std`-gated rather than `nlsat`-gated and
+    /// three components under it are not `nlsat`-gated and
     /// so are present in *both* builds:
     ///
     /// * the **NIA-over-LP relaxation engine**
@@ -293,7 +293,7 @@ impl Solver {
         // treats the model install as best-effort. A witness that fails the
         // re-check here yields no verdict at all and simply falls through.
         //
-        // This engine is `std`-gated, not `nlsat`-gated, so it is present in
+        // This engine is not `nlsat`-gated, so it is present in
         // *both* builds -- which is why the QF_NIA half of
         // `tests/nlsat_feature_gate.rs` stays uncfg'd.
         if is_nia && self.config.nonlinear_relaxation_engine {
@@ -1023,7 +1023,7 @@ fn is_perfect_square(n: u64) -> bool {
     if n == 0 {
         return true;
     }
-    let r = (n as f64).sqrt() as u64;
+    let r = libm::sqrt(n as f64) as u64;
     // Check r and r+1 in case of floating-point rounding
     (r * r == n) || ((r + 1) * (r + 1) == n)
 }

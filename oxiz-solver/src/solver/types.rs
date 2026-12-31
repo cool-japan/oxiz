@@ -364,8 +364,7 @@ pub struct SolverConfig {
     /// `(get-value ...)` result for a multi-solution QF_NIA goal may see it
     /// change.
     ///
-    /// Gated on `std` rather than on the `nlsat` feature, so it is present in
-    /// both builds.
+    /// Not gated on the `nlsat` feature, so it is present in both builds.
     ///
     /// Default: `true`.
     pub nonlinear_relaxation_engine: bool,
@@ -391,7 +390,8 @@ pub struct SolverConfig {
     /// Only takes effect through [`Solver::with_config`] — `oxiz-sat`'s
     /// external-branching slot is set once at construction and cannot be
     /// retargeted by a later [`Solver::set_config`] call (see
-    /// `branch_priority`'s module doc).
+    /// `branch_priority`'s module doc). Has no effect without the `std`
+    /// feature, because the slot needs a `Mutex`.
     ///
     /// Default: `false`. Turning this on makes `oxiz-sat`'s
     /// `pick_branch_var` build its full unassigned-variable candidate list
@@ -1399,7 +1399,6 @@ impl Default for Model {
 
 impl Model {
     /// Pretty print the model in SMT-LIB2 format
-    #[cfg(feature = "std")]
     pub fn pretty_print(&self, manager: &TermManager) -> String {
         if self.assignments.is_empty() {
             return "(model)".to_string();

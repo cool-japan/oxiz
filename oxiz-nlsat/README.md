@@ -40,11 +40,11 @@ This crate implements the NLSAT algorithm for solving non-linear real arithmetic
 - Jovanović, D., & de Moura, L. (2012). Solving Non-linear Arithmetic. IJCAR.
 - Collins, G. E. (1975). Quantifier elimination for real closed fields by cylindrical algebraic decomposition.
 
-## Status (v0.3.4)
+## Status (v0.3.5)
 
 | Metric | Value |
 |:-------|:------|
-| Version | 0.3.4 |
+| Version | 0.3.5 |
 | Status | Stable |
 | Tests | 511 passing (4 skipped) |
 | Rust LoC | 19,557 (45 files) |

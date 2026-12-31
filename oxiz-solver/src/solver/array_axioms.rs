@@ -203,7 +203,7 @@ impl Solver {
         let foreign_candidates = collected
             .foreign
             .iter()
-            .filter(|term| collected.shared_foreign.contains(term))
+            .filter(|&term| collected.shared_foreign.contains(term))
             .count();
         if collected.selects.is_empty()
             && collected.eq_pairs.is_empty()

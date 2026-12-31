@@ -4,7 +4,7 @@ Machine learning-guided heuristics for the OxiZ SMT solver, providing adaptive b
 
 | Metric | Value |
 |:-------|:------|
-| Version | 0.3.4 |
+| Version | 0.3.5 |
 | Status | Alpha |
 | Tests | 175 passing |
 | Source Files | 29 |
@@ -102,4 +102,4 @@ cargo bench -p oxiz-ml
 
 ## License
 
-Apache-2.0 — Copyright COOLJAPAN OU (Team Kitasan)
+Apache-2.0 — Copyright COOLJAPAN OU (Team KitaSan)

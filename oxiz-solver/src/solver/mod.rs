@@ -4,6 +4,7 @@ pub(super) mod arith_axioms;
 pub(crate) mod array_axioms;
 pub(crate) mod array_completion_certify;
 pub(super) mod array_refinement;
+#[cfg(feature = "std")]
 pub(super) mod branch_priority;
 pub(super) mod candidates;
 pub(super) mod check_array;
@@ -565,6 +566,7 @@ pub struct Solver {
     /// [`branch_priority`]). Always present; only ever read by the SAT
     /// engine when [`SolverConfig::enable_domain_first_branching`] was set
     /// before construction, but always safe to push into.
+    #[cfg(feature = "std")]
     pub(super) branch_priority: branch_priority::PriorityQueue,
 }
 
@@ -667,6 +669,7 @@ impl Solver {
         // consults it depends on `enable_domain_first_branching` below (see
         // `branch_priority`'s module doc for why that has to be decided
         // here, at construction, rather than later).
+        #[cfg(feature = "std")]
         let (branch_priority, priority_heuristic) = branch_priority::new_priority_branching();
 
         // Build SAT solver configuration from our config
@@ -674,6 +677,7 @@ impl Solver {
             restart_strategy: config.restart_strategy,
             enable_inprocessing: config.enable_inprocessing,
             inprocessing_interval: config.inprocessing_interval,
+            #[cfg(feature = "std")]
             external_branching: if config.enable_domain_first_branching {
                 Some(priority_heuristic)
             } else {
@@ -797,6 +801,7 @@ impl Solver {
             lookup_index_terms: FxHashSet::default(),
             eq_transitivity_triangles: FxHashSet::default(),
             equality_skeleton_classes: FxHashMap::default(),
+            #[cfg(feature = "std")]
             branch_priority,
         }
     }
@@ -1222,7 +1227,7 @@ impl Solver {
             // Quantifier-free assertions are already satisfied by the model the
             // SAT/theory search produced (that is why we reached the Sat
             // branch); only quantified assertions need a validity proof.
-            if oxiz_core::tactic::contains_quantifier(assertion, manager)
+            if oxiz_core::ast::traversal::contains_quantifier(assertion, manager)
                 && !self.term_is_valid(assertion, manager)
             {
                 return false;
@@ -1931,6 +1936,7 @@ impl Solver {
         // heuristic (if any) shares with this `Solver`; clearing its
         // contents (not replacing the `Arc`) drops stale hints from the
         // formula `reset` just discarded without disturbing that wiring.
+        #[cfg(feature = "std")]
         if let Ok(mut queue) = self.branch_priority.lock() {
             queue.clear();
         }

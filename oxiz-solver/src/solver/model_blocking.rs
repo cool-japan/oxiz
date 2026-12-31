@@ -104,6 +104,8 @@
 //! entailed and must survive), and it would desynchronise the scope counting
 //! `Solver::push` / `Solver::pop` rely on.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_sat::{LBool, Lit, Var};
 
 use super::Solver;

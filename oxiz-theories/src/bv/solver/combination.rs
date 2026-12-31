@@ -17,6 +17,8 @@
 //! of it.
 
 use super::BvSolver;
+#[allow(unused_imports)]
+use crate::prelude::*;
 use crate::theory::{EqualityNotification, TheoryCombination};
 use oxiz_core::ast::TermId;
 use oxiz_sat::SolverResult;

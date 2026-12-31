@@ -5,7 +5,8 @@
 //! `enable_gate_congruence`) grew the struct; re-exported from `solver/mod.rs`
 //! so `oxiz_sat::SolverConfig`/`oxiz_sat::RestartStrategy` are unaffected.
 
-use super::*;
+#[cfg(feature = "std")]
+use super::BoxedBranchingHeuristic;
 
 /// Solver configuration
 #[derive(Clone)]
@@ -203,6 +204,9 @@ pub struct SolverConfig {
     /// Optional external branching heuristic. When `Some`, called before built-in
     /// VSIDS/LRB/CHB; returning `None` from the heuristic falls back to built-in.
     /// Default: `None` (pure built-in strategy).
+    ///
+    /// Needs `std`, like [`BoxedBranchingHeuristic`].
+    #[cfg(feature = "std")]
     pub external_branching: Option<BoxedBranchingHeuristic>,
     /// Run failed-literal probing (with on-the-fly hyper-binary resolution)
     /// once before search starts. For each still-unassigned variable, both
@@ -231,7 +235,7 @@ pub struct SolverConfig {
     /// two reconstruction maps in one pass is not yet supported.
     ///
     /// Known limitation shared with `enable_equiv_substitution`: neither is
-    /// consulted by [`Solver::solve_with_assumptions`], which assigns
+    /// consulted by [`Solver::solve_with_assumptions`](crate::Solver::solve_with_assumptions), which assigns
     /// assumption literals without checking whether the toolkit already
     /// eliminated that variable. Assuming a literal on a variable this pass
     /// (or substitution) removed leaves it unconstrained by any live clause,
@@ -307,6 +311,13 @@ pub struct SolverConfig {
 
 impl core::fmt::Debug for SolverConfig {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        #[cfg(feature = "std")]
+        let external_branching = self
+            .external_branching
+            .as_ref()
+            .map(|_| "<BranchingHeuristic>");
+        #[cfg(not(feature = "std"))]
+        let external_branching: Option<&str> = None;
         f.debug_struct("SolverConfig")
             .field("restart_interval", &self.restart_interval)
             .field("restart_multiplier", &self.restart_multiplier)
@@ -335,13 +346,7 @@ impl core::fmt::Debug for SolverConfig {
             .field("focused_luby_cap", &self.focused_luby_cap)
             .field("rephase_interval", &self.rephase_interval)
             .field("reuse_trail", &self.reuse_trail)
-            .field(
-                "external_branching",
-                &self
-                    .external_branching
-                    .as_ref()
-                    .map(|_| "<BranchingHeuristic>"),
-            )
+            .field("external_branching", &external_branching)
             .field(
                 "enable_failed_literal_probing",
                 &self.enable_failed_literal_probing,
@@ -396,6 +401,7 @@ impl Default for SolverConfig {
             // predicts. Presets opt into a tuned interval explicitly.
             rephase_interval: 0,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default: although sound (it only ever forces facts, never
             // removes a variable), a probing-only pass can fully settle a

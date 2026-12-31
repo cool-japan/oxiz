@@ -2,14 +2,14 @@
 
 Core data structures and utilities for OxiZ SMT solver.
 
-## Status (v0.3.4)
+## Status (v0.3.5)
 
 | Metric | Value |
 |:-------|:------|
-| Version | 0.3.4 |
+| Version | 0.3.5 |
 | Status | Stable |
 | Tests | 2,216 passing |
-| Release Date | 2026-10-08 |
+| Release Date | 2026-12-31 |
 | Source files | 237 |
 | Public API items | 3,025 (recorded at 0.3.1) |
 

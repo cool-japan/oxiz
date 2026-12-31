@@ -27,6 +27,14 @@ pub(crate) use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet, VecDeq
 #[allow(unused_imports)]
 pub(crate) use std::sync::Arc;
 
+#[cfg(not(feature = "std"))]
+#[allow(unused_imports)]
+pub(crate) use rustc_hash::FxHasher as DefaultHasher;
+/// Hasher for fingerprints that are computed and compared in one process.
+#[cfg(feature = "std")]
+#[allow(unused_imports)]
+pub(crate) use std::collections::hash_map::DefaultHasher;
+
 // FxHash types: use rustc_hash in std mode, hashbrown+FxHasher in no_std
 #[cfg(feature = "std")]
 #[allow(unused_imports)]

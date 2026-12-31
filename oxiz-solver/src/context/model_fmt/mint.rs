@@ -119,8 +119,7 @@ impl Context {
         // Applications and reads, innermost first; at each depth the points
         // a theory valued are registered before any fresh value is chosen.
         let mut points: FxHashMap<Point, TermId> = FxHashMap::default();
-        let mut by_depth: std::collections::BTreeMap<usize, Vec<TermId>> =
-            std::collections::BTreeMap::new();
+        let mut by_depth: BTreeMap<usize, Vec<TermId>> = BTreeMap::new();
         let depths = self.nesting_depths(&members);
         for &term in &members {
             by_depth

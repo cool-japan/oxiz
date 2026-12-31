@@ -39,11 +39,12 @@
 //! valid body is valid.  What it changes is only which goals get a
 //! certificate at all.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::interner::Spur;
 use oxiz_core::smtlib::reserved_name;
 use oxiz_core::sort::SortId;
-use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::{Combinations, Goal, is_const_array, is_literal, run_query};
 use crate::solver::SolverResult;

@@ -31,10 +31,11 @@
 //! or an uninterpreted argument (both polarities) is certified `true` as
 //! before; only which value is tried depends on the polarity.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::interner::Spur;
 use oxiz_core::sort::SortId;
-use rustc_hash::{FxHashMap, FxHashSet};
 
 /// The polarity of a sub-term's occurrence in an assertion.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]

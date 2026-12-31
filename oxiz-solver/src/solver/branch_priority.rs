@@ -24,10 +24,11 @@
 //! asymmetry is why `Solver::flatten_lookup_spines` populates the priority
 //! list but `enable_domain_first_branching` defaults to `false` — see
 //! `SolverConfig`'s doc comment.
+#[allow(unused_imports)]
+use crate::prelude::*;
 use std::sync::{Arc, Mutex};
 
 use oxiz_sat::{BoxedBranchingHeuristic, BranchingHeuristic, Lit, Var};
-use rustc_hash::FxHashSet;
 
 use super::Solver;
 

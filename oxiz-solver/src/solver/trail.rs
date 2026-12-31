@@ -273,10 +273,11 @@ impl super::Solver {
             // `check` produced, discarded by `invalidate_results` (which
             // `pop` calls first) and rebuilt by every pure-equality fast-path
             // attempt, so it never outlives the verdict it describes.
-            branch_priority: _, // the `Arc` handle itself never changes after
-                                // construction (see `branch_priority`'s module doc); its
-                                // contents are a soft decision-order hint, not a soundness
-                                // invariant, so a scope boundary need not roll them back.
+            #[cfg(feature = "std")]
+                branch_priority: _, // the `Arc` handle itself never changes after
+                                    // construction (see `branch_priority`'s module doc); its
+                                    // contents are a soft decision-order hint, not a soundness
+                                    // invariant, so a scope boundary need not roll them back.
         } = self;
 
         debug_assert_eq!(self.trail.len(), state.trail_position);

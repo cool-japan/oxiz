@@ -30,7 +30,6 @@ use crate::prelude::*;
 use crate::sort::{SortId, SortKind};
 use num_bigint::BigInt;
 use smallvec::SmallVec;
-use std::cell::Cell;
 
 /// Maximum depth of the **term this parser builds**, as accepted by
 /// [`Parser::parse_term`].
@@ -67,27 +66,6 @@ use std::cell::Cell;
 /// limit at all. `model::ModelEvaluator::eval` likewise no longer constrains
 /// it: that walk is iterative too.
 const MAX_PARSE_DEPTH: u32 = 1024;
-
-thread_local! {
-    /// Current *logical* term nesting depth on this thread.
-    ///
-    /// The driver keeps this in step with its frame stack. It is a thread-local
-    /// rather than a plain local because [`Parser::parse_term`] can be re-entered
-    /// while a parse is in progress (an attribute value such as
-    /// `:pattern (...)` contains terms), and the nesting budget has to be shared
-    /// across those re-entries rather than restarting at zero for each.
-    static PARSE_DEPTH: Cell<u32> = const { Cell::new(0) };
-}
-
-/// Restores [`PARSE_DEPTH`] to the value it had when a driver was entered,
-/// on every exit path including an early `?` return.
-struct DepthReset(u32);
-
-impl Drop for DepthReset {
-    fn drop(&mut self) {
-        PARSE_DEPTH.with(|d| d.set(self.0));
-    }
-}
 
 /// How many operand terms a pending compound term still expects.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -241,8 +219,15 @@ impl Parser<'_> {
     /// finished operands back to the innermost pending compound term. Native
     /// stack usage is constant in the nesting depth of the input.
     pub fn parse_term(&mut self) -> Result<TermId> {
-        let outer = PARSE_DEPTH.with(Cell::get);
-        let _restore = DepthReset(outer);
+        let outer = self.term_depth;
+        let term = self.parse_term_below(outer);
+        self.term_depth = outer;
+        term
+    }
+
+    /// The driver of [`Parser::parse_term`], for a term `outer` levels deep. It
+    /// keeps [`Parser::term_depth`] in step with its frames.
+    fn parse_term_below(&mut self, outer: u32) -> Result<TermId> {
         let mut frames: Vec<Frame> = Vec::new();
 
         loop {
@@ -254,7 +239,7 @@ impl Parser<'_> {
                     message: "term nesting too deep".to_string(),
                 });
             }
-            PARSE_DEPTH.with(|d| d.set(depth));
+            self.term_depth = depth;
 
             let token = self
                 .lexer
@@ -277,7 +262,7 @@ impl Parser<'_> {
 
             // --- hand it to the innermost pending frame --------------------
             loop {
-                PARSE_DEPTH.with(|d| d.set(outer.saturating_add(frame_depth(&frames))));
+                self.term_depth = outer.saturating_add(frame_depth(&frames));
                 let Some(top) = frames.last_mut() else {
                     return Ok(value);
                 };
@@ -298,12 +283,12 @@ impl Parser<'_> {
     ///
     /// Called from [`Parser::build_variadic`](super::build) just before it
     /// folds an n-ary operator into a binary chain. At that point the driver
-    /// has already set [`PARSE_DEPTH`] to the depth of the node being closed,
+    /// has already set [`Parser::term_depth`] to the depth of the node being closed,
     /// and `extra` is the depth of the chain that will hang below it — so the
     /// sum is the depth of the term about to be built, which is exactly what
     /// [`MAX_PARSE_DEPTH`] promises to bound.
     pub(super) fn charge_fold_depth(&self, extra: u32) -> Result<()> {
-        let depth = PARSE_DEPTH.with(Cell::get).saturating_add(extra);
+        let depth = self.term_depth.saturating_add(extra);
         if depth > MAX_PARSE_DEPTH {
             return Err(OxizError::ParseError {
                 position: self.lexer.position(),
@@ -338,7 +323,7 @@ impl Parser<'_> {
     /// the depth of the term that is actually being built, so the error is an
     /// honest `ParseError` here rather than a stack death downstream.
     pub(super) fn charge_binding_depth(&self, what: &str, term: TermId) -> Result<()> {
-        let used = PARSE_DEPTH.with(Cell::get);
+        let used = self.term_depth;
         let budget = MAX_PARSE_DEPTH.saturating_sub(used);
         if self.term_depth_exceeds(term, budget) {
             return Err(OxizError::ParseError {

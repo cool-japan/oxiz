@@ -5,6 +5,7 @@
 //! circular crate dependency. The solver calls `select` when it has a candidate
 //! list; the heuristic may return `None` to fall back to the built-in strategy.
 
+#[cfg(feature = "std")]
 use std::sync::{Arc, Mutex};
 
 use crate::literal::Var;
@@ -56,6 +57,9 @@ pub trait BranchingHeuristic: Send + Sync {
 /// `Send + Sync`. Storing it in `SolverConfig` (which derives `Clone`) works
 /// because `Arc` is `Clone` and `Mutex<dyn Trait>` is `Send + Sync` when
 /// `dyn Trait: Send + Sync`.
+///
+/// It needs `std` for the `Mutex`.
+#[cfg(feature = "std")]
 pub type BoxedBranchingHeuristic = Arc<Mutex<dyn BranchingHeuristic>>;
 
 #[cfg(test)]

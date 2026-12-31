@@ -384,7 +384,7 @@ fn collect_named_indices(
         };
         let positions: &[TermId] = match &data.kind {
             TermKind::Select(_, index) | TermKind::Store(_, index, _) => {
-                std::slice::from_ref(index)
+                core::slice::from_ref(index)
             }
             TermKind::Apply { args, .. } => args.as_slice(),
             _ => &[],

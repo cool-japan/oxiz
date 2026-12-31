@@ -180,6 +180,9 @@ mod portfolio;
 pub mod profiling;
 #[cfg(feature = "std")]
 mod proof;
+#[cfg(not(feature = "std"))]
+#[path = "proof_disabled.rs"]
+mod proof;
 #[cfg(feature = "std")]
 mod stats_dashboard;
 
@@ -240,9 +243,11 @@ pub use resolution_graph::{
     GraphStats as ResolutionGraphStats, ResolutionAnalyzer, ResolutionGraph, ResolutionNode,
 };
 pub use smoothed_lbd::{SmoothedLbdStats, SmoothedLbdTracker};
+#[cfg(feature = "std")]
+pub use solver::BoxedBranchingHeuristic;
 pub use solver::{
-    BoxedBranchingHeuristic, BranchingHeuristic, RestartStrategy, Solver, SolverConfig,
-    SolverError, SolverResult, SolverStats, TheoryCallback, TheoryCheckResult,
+    BranchingHeuristic, RestartStrategy, Solver, SolverConfig, SolverError, SolverResult,
+    SolverStats, TheoryCallback, TheoryCheckResult,
 };
 pub use stabilization::{
     SearchMode, StabilizationConfig, StabilizationManager, StabilizationStats,

@@ -17,6 +17,7 @@ use num_traits::ToPrimitive;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 
 use super::Solver;
+use super::encode::LinearParseError;
 use super::types::Constraint;
 
 impl Solver {
@@ -58,6 +59,10 @@ impl Solver {
                     return true;
                 }
                 continue;
+            }
+            // A linear atom whose numbers do not fit has no theory meaning either.
+            if self.linear_difference(lhs, rhs, manager) == Err(LinearParseError::Overflow) {
+                return true;
             }
             if self.term_contains_unhandled_arith(lhs, manager)
                 || self.term_contains_unhandled_arith(rhs, manager)
