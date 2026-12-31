@@ -97,6 +97,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -169,6 +170,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -237,6 +239,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -301,6 +304,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -365,6 +369,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -429,6 +434,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -489,6 +495,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -549,6 +556,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a
@@ -610,6 +618,7 @@ impl ConfigPreset {
             focused_luby_cap: 16,
             rephase_interval: 50,
             reuse_trail: true,
+            #[cfg(feature = "std")]
             external_branching: None,
             // Off by default, matching `SolverConfig::default()`: sound on
             // its own, but a probing-only pass can fully settle a

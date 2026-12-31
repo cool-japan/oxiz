@@ -64,9 +64,8 @@ pub use printer::{format_symbol, is_simple_symbol};
 /// sort, so the reserved spelling never reaches a user-visible response.
 pub const CONST_ARRAY_FUNC: &str = "\\oxiz.as-const";
 
-// The reserved-symbol helpers are defined in `crate::reserved`, which is
-// compiled without the `std` feature as well: `ast` mints its Skolem constants
-// through `reserved_name` and this module does not exist there.  Re-exported so
+// The reserved-symbol helpers are defined in `crate::reserved`, because `ast`
+// mints its Skolem constants through `reserved_name`.  Re-exported so
 // every `oxiz_core::smtlib::<item>` path is exactly what it was.
 pub use crate::reserved::{
     ARRAY_EXT_WITNESS_PREFIX, ARRAY_OFF_CHAIN_PREFIX, RESERVED_PREFIX, is_reserved_tag,

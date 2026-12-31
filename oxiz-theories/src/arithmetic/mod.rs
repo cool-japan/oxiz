@@ -10,10 +10,7 @@ mod delta;
 mod gaussian;
 mod lia;
 // Nonlinear integer arithmetic over the linear relaxation (NIA-over-LP). The
-// module documents itself; this declaration is gated on `std` because the
-// witness type and the exact re-verification `nla` performs before returning
-// `sat` both live in `crate::nl_eval`, which is itself std-only.
-#[cfg(feature = "std")]
+// module documents itself.
 pub mod nla;
 mod optimize;
 mod simplex;

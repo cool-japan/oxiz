@@ -15,7 +15,6 @@
 //! Based on Z3's fingerprint implementation in src/ast/ast_pp_util.cpp
 
 use crate::ast::{TermId, TermKind, TermManager};
-use crate::prelude::hash_map::DefaultHasher;
 #[allow(unused_imports)]
 use crate::prelude::*;
 use core::hash::{Hash, Hasher};
@@ -38,7 +37,7 @@ impl TermFingerprint {
     /// Combine two fingerprints
     pub fn combine(self, other: Self) -> Self {
         // Use a simple combining function similar to boost::hash_combine
-        let mut hasher = DefaultHasher::new();
+        let mut hasher = DefaultHasher::default();
         self.0.hash(&mut hasher);
         other.0.hash(&mut hasher);
         TermFingerprint(hasher.finish())
@@ -46,7 +45,7 @@ impl TermFingerprint {
 
     /// Combine multiple fingerprints
     pub fn combine_many(fingerprints: &[Self]) -> Self {
-        let mut hasher = DefaultHasher::new();
+        let mut hasher = DefaultHasher::default();
         for fp in fingerprints {
             fp.0.hash(&mut hasher);
         }
@@ -134,7 +133,7 @@ impl FingerprintCache {
 
     /// Compute a simple fingerprint based on term ID only
     fn compute_simple(&self, term_id: TermId) -> TermFingerprint {
-        let mut hasher = DefaultHasher::new();
+        let mut hasher = DefaultHasher::default();
         term_id.hash(&mut hasher);
         TermFingerprint(hasher.finish())
     }
@@ -145,7 +144,7 @@ impl FingerprintCache {
             return self.compute_simple(term_id);
         };
 
-        let mut hasher = DefaultHasher::new();
+        let mut hasher = DefaultHasher::default();
 
         // Hash the term kind discriminant
         core::mem::discriminant(&term.kind).hash(&mut hasher);

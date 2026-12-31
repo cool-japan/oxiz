@@ -817,13 +817,12 @@ impl EufSolver {
     }
 
     /// Iterate over all node indices (0..node_count)
-    pub fn all_node_indices(&self) -> std::ops::Range<u32> {
+    pub fn all_node_indices(&self) -> core::ops::Range<u32> {
         0..self.nodes.len() as u32
     }
 
     /// Get all distinct function symbols present in the E-graph
     pub fn all_func_symbols(&self) -> Vec<u32> {
-        use rustc_hash::FxHashSet;
         let mut funcs = FxHashSet::default();
         for node in &self.nodes {
             if node.is_app() {

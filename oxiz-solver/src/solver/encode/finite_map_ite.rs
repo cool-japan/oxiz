@@ -39,7 +39,8 @@
 //! upstream; the cost/benefit was judged not to clear the bar here — see the
 //! session report for the reasoning.
 
-use rustc_hash::{FxHashMap, FxHashSet};
+#[allow(unused_imports)]
+use crate::prelude::*;
 
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_sat::Lit;
@@ -259,6 +260,7 @@ impl Solver {
                         .add_clause([key_lits[i].negate(), key_lits[j].negate()]);
                 }
             }
+            #[cfg(feature = "std")]
             if self.config.enable_domain_first_branching {
                 self.push_branch_priority(&key_lits);
             }

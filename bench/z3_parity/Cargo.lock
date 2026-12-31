@@ -667,6 +667,7 @@ name = "oxiz-solver"
 version = "0.3.5"
 dependencies = [
  "hashbrown 0.17.0",
+ "libm",
  "num-bigint",
  "num-rational",
  "num-traits",

@@ -37,6 +37,8 @@
 //! Reference: Z3's `ast/normal_forms/nnf.cpp` / `qe` Skolemization of asserted
 //! existentials.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 
 use crate::skolemization::SkolemizationContext;

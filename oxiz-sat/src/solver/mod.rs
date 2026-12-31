@@ -23,7 +23,9 @@ mod search_ext;
 mod self_subsumption;
 
 pub use config::{RestartStrategy, SolverConfig};
-pub use heuristic::{BoxedBranchingHeuristic, BranchingHeuristic};
+#[cfg(feature = "std")]
+pub use heuristic::BoxedBranchingHeuristic;
+pub use heuristic::BranchingHeuristic;
 
 use crate::chb::CHB;
 use crate::chrono::ChronoBacktrack;
@@ -157,8 +159,8 @@ pub enum SolverError {
     },
 }
 
-impl std::fmt::Display for SolverError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Display for SolverError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             Self::EliminatedVariableReintroduction { var } => write!(
                 f,
@@ -170,7 +172,7 @@ impl std::fmt::Display for SolverError {
     }
 }
 
-impl std::error::Error for SolverError {}
+impl core::error::Error for SolverError {}
 
 /// Number of `should_stop_search` polls between two reads of the wall clock.
 ///
@@ -709,6 +711,7 @@ impl Solver {
     /// empty clause when unconditional UNSAT is derived. The resulting file can
     /// be checked by any DRAT proof checker. Enabling it does not change the
     /// search itself — only whether the trace is recorded.
+    #[cfg(feature = "std")]
     pub fn enable_drat_proof(&mut self, path: impl AsRef<std::path::Path>) -> std::io::Result<()> {
         let mut writer = crate::proof::DratWriter::new();
         writer.enable(path)?;

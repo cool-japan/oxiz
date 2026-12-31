@@ -6,6 +6,7 @@ impl Solver {
     /// Pick next variable to branch on
     pub(super) fn pick_branch_var(&mut self) -> Option<Var> {
         // Try external branching heuristic first.
+        #[cfg(feature = "std")]
         if let Some(ref ext) = self.config.external_branching {
             let candidates: Vec<Var> = (0..self.num_vars)
                 .map(|i| Var::new(i as u32))

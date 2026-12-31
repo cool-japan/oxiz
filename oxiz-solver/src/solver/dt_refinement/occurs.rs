@@ -20,8 +20,9 @@
 //! application on the cycle — is refuted: the lemma is `¬E`, an instance of a
 //! theorem of the datatype theory (acyclicity), valid at every assertion level.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
-use rustc_hash::FxHashMap;
 
 use super::super::Solver;
 

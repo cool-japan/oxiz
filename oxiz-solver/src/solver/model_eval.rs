@@ -39,6 +39,7 @@
 use super::model_eval_bv::{self, BvBinaryOp, BvCompareOp};
 use super::types::Model;
 use super::{ENCODE_DEPTH_LIMIT, EvalVal, Solver};
+use crate::prelude::hash_map::Entry;
 #[allow(unused_imports)]
 use crate::prelude::*;
 use num_bigint::BigInt;
@@ -46,9 +47,7 @@ use num_rational::Rational64;
 use num_traits::{CheckedAdd, CheckedDiv, CheckedMul, CheckedSub, ToPrimitive};
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::interner::Spur;
-use rustc_hash::{FxHashMap, FxHashSet};
 use smallvec::SmallVec;
-use std::collections::hash_map::Entry;
 
 /// A definite model value in hashable form, for the congruence half of
 /// [`Solver::quantified_model_refutes_ground_assertions`].
@@ -1817,7 +1816,7 @@ pub(super) fn has_repeated_operand(args: &[TermId]) -> bool {
             .enumerate()
             .any(|(i, a)| args[i + 1..].contains(a));
     }
-    let mut seen = FxHashSet::with_capacity_and_hasher(args.len(), rustc_hash::FxBuildHasher);
+    let mut seen = FxHashSet::with_capacity_and_hasher(args.len(), Default::default());
     args.iter().any(|arg| !seen.insert(*arg))
 }
 

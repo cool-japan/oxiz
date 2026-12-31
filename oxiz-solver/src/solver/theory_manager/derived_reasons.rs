@@ -45,8 +45,9 @@
 //! assertion, so it contributes nothing to a conflict clause — which is a very
 //! different statement from "the justification was lost".
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::TermId;
-use rustc_hash::FxHashMap;
 use smallvec::SmallVec;
 
 /// One tag's explanation: the literal terms that justify the derived equality,

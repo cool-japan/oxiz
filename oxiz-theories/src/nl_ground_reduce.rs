@@ -72,12 +72,13 @@
 
 use crate::nl_eval::{Interpretation, Value};
 use crate::nl_repair_search::{Effort, Unknowns, WitnessBuilder};
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_bigint::BigInt;
 use num_rational::BigRational;
 use num_traits::Zero;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::sort::SortKind;
-use std::collections::{HashMap, HashSet};
 
 /// Try to find a model for a ground array + nonlinear integer problem.
 ///

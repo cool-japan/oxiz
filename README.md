@@ -12,14 +12,24 @@ OxiZ is a high-performance Satisfiability Modulo Theories (SMT) solver written e
 
 **Pure Rust is a fundamental requirement** - no C/C++ dependencies, no FFI bindings, just clean, safe Rust code.
 
-### Implementation Status (v0.3.4)
+### Implementation Status (v0.3.5)
 
 OxiZ is under active development with core theories at production quality on its tested surface.
 
-- **Pure Rust Implementation**: 513,849 lines of production Rust code across 1,443 files (638,596 total including comments/blank lines, per `tokei . --exclude target`)
-- **Unit Tests**: 11,036 passing, 27 skipped (`cargo nextest run --workspace --all-features`); 11,014 passing, 27 skipped with default features; plus 114 doc-tests (`cargo test --doc` over every workspace crate with `--all-features`; 28 ignored)
+- **Pure Rust Implementation**: 514,018 lines of production Rust code across 1,445 files (638,764 total including comments/blank lines, per `tokei . --exclude target`)
+- **Unit Tests**: 11,039 passing, 27 skipped (`cargo nextest run --workspace --all-features`), plus 114 doc-tests (`cargo test --doc` over every workspace crate with `--all-features`; 28 ignored)
 - **Z3 Parity**: honest, non-fabricated comparison against a real `z3` 4.15.4 binary (`bench/z3_parity`): **170/170 Correct, 0 Wrong, 0 Inconclusive, 0 Timeout, 0 Error** on the extended 19-logic / 170-benchmark differential suite under the honest comparator (an `Unknown` from either solver never counts as a match). All 19 logic families are individually at 100%, up from 154/168 with 12 Inconclusive and 2 Timeout at 0.3.0. This is 100% *of the differential parity suite* — it is not a blanket "100% Z3 compatibility" claim about the solver as a whole; see "Z3 Parity" below and [`TODO.md`](TODO.md) for what the suite does and does not cover
 - **Audit + hardening (multiple waves)**: a 2026-07-16 production-readiness audit (19 scoped agents + adversarial verification), the 0.3.0 follow-on waves, the 0.3.1 soundness sweep, 0.3.2's issue-[#25](https://github.com/cool-japan/oxiz/issues/25)-driven soundness sweep, 0.3.3's issue-[#44](https://github.com/cool-japan/oxiz/issues/44)-[#50](https://github.com/cool-japan/oxiz/issues/50) sweep, and this release's sweep (found from outside by [cargo-formal](https://github.com/cool-japan/cargo-formal)'s capability probe and differential conformance suite, then widened by this release's own adversarial rechecks and generated-corpus campaigns) found and fixed soundness and honesty gaps across every crate — SMT-LIB parser coverage (now fully iterative), quantifier elimination (Ferrante-Rackoff, virtual substitution, MBI/Craig interpolants), MBQI SAT certification and completeness, Spacer MIC generalization and multi-threaded parallel PDR, IEEE-754 `fp.rem`/fused-multiply-add, proof-rule/checker validation, >64-bit bitvector arithmetic, process-crash fixes; in 0.3.2 the EUF congruence closure, Bool/EUF encoding and Arithmetic⇄EUF combination false-`sat` families plus NLSAT conflict-analysis polarity bugs; in 0.3.3 fifteen SMT-LIB benchmarks that answered `sat` where they are `unsat`; and — this release — wrong-`sat` and wrong-`unsat` families in bit-vectors, push/pop scopes, arrays, quantifiers, datatypes and `Int` terms solved over the reals, plus two undefined-behaviour paths in `oxiz-core`'s bump allocators (see "What's New in 0.3.4" below). Re-verified status (which items are fixed vs. still open) is tracked per-item in [`TODO.md`](TODO.md); a small number of NLSAT items remain open and are called out there — an irrational root has been a model since 0.3.3's algebraic-number witnesses ([CHANGELOG](CHANGELOG.md#033---2026-08-26)), but only one algebraic value at a time (a second one, or any root atom, still answers `unknown`), and NLSAT's Gomory-cut hook (`add_cutting_plane`) is still a no-op
+
+## What's New in 0.3.5 (2026-12-31)
+
+- **Fixes a wrong `sat` in linear arithmetic.** A constant times a sum, such as `(* 240 (+ k 1))`, was not read as
+  linear, so a contradiction between two comparisons over it could be missed. Update if you use OxiZ for arithmetic.
+- **Builds without `std`**, also for bare-metal targets, including the SMT-LIB front end
+  (`Context::execute_script`). Use `default-features = false`. `nlsat`, tactics, proofs, the Z3-compatible API and
+  timeouts still need `std`.
+
+See [CHANGELOG.md](CHANGELOG.md#035---2026-12-31) for the details.
 
 ## What's New in 0.3.4 (2026-10-08)
 
@@ -242,18 +252,18 @@ The original 8-logic, 88-benchmark quickstart core (QF_LIA, QF_LRA, QF_NIA, QF_B
 
 - ✅ **Every Benchmark Decisive, Every Answer Matching**: all 19 logic families reach 100% Correct, with no `Unknown`, no timeout and no process error anywhere in the run. Because the comparator refuses to score `Unknown` as a match, the score cannot be inflated by declining to answer — 170/170 means OxiZ committed to a verdict on every benchmark and z3 agreed with all of them.
 - ⚠️ **100% of the Suite, Not "100% Z3 Compatibility"**: this is a claim about the differential parity suite and nothing wider. The suite is 170 benchmarks across 19 logics; it does not cover `QF_NRA`, `HORN`, or the long tail of SMT-LIB, and a perfect score on it is not evidence that any given formula outside it will be decided. Coverage gaps are tracked in [`TODO.md`](TODO.md).
-- ⚠️ **Not a General Production-Readiness Claim**: the 2026-07-16 audit, 0.3.0's hardening waves, 0.3.1's soundness sweep and this release's soundness sweep found and fixed soundness gaps across the parser, quantifier elimination, MBQI, SAT conflict analysis, NLSAT, math, MaxSAT/QE, Spacer, EUF/arithmetic theory combination, and proof checking — including, in 0.3.4, a wrong `unsat` in an incremental `QF_AUFBV` script (a bit-vector literal read off a stale circuit model and merged with a different literal, `#P2b-68`, a regression against 0.3.3 found by an adversarial recheck's differential fuzzer) — but known limits such as NLSAT's one-algebraic-value-at-a-time boundary (a second algebraic value, or any root atom, answers `unknown`) remain; see [`TODO.md`](TODO.md) for the itemized gaps and fix status before relying on OxiZ outside this suite's scope
+- ⚠️ **Not a General Production-Readiness Claim**: the 2026-07-16 audit, 0.3.0's hardening waves, 0.3.1's soundness sweep and 0.3.4's soundness sweep found and fixed soundness gaps across the parser, quantifier elimination, MBQI, SAT conflict analysis, NLSAT, math, MaxSAT/QE, Spacer, EUF/arithmetic theory combination, and proof checking — including, in 0.3.4, a wrong `unsat` in an incremental `QF_AUFBV` script (a bit-vector literal read off a stale circuit model and merged with a different literal, `#P2b-68`, a regression against 0.3.3 found by an adversarial recheck's differential fuzzer) — but known limits such as NLSAT's one-algebraic-value-at-a-time boundary (a second algebraic value, or any root atom, answers `unknown`) remain; see [`TODO.md`](TODO.md) for the itemized gaps and fix status before relying on OxiZ outside this suite's scope
 - ✅ **Pure Rust**: Achieved without any C/C++ dependencies
 
 This snapshot validates OxiZ's arithmetic, BV, datatype, array, string, FP, combined-theory and quantified reasoning against Z3 across the whole differential suite, while being explicit that logics outside the suite remain ongoing work.
 
-## Project Statistics (v0.3.4, 2026-10-08)
+## Project Statistics (v0.3.5, 2026-12-31)
 
 | Metric | Value |
 |--------|-------|
-| Rust Lines of Code (code) | 513,849 |
-| Total Rust Lines (with comments/blanks) | 638,596 across 1,443 files |
-| Total Tests | 11,036 passing, 27 skipped (`--all-features`) at the last full nextest run, plus 114 doc-tests |
+| Rust Lines of Code (code) | 514,018 |
+| Total Rust Lines (with comments/blanks) | 638,764 across 1,445 files |
+| Total Tests | 11,039 passing, 27 skipped (`--all-features`) at the last full nextest run, plus 114 doc-tests |
 | Z3 Parity (differential suite, 170 benchmarks / 19 logics) | **170/170 (100%) Correct**, 0 Wrong / 0 Inconclusive / 0 Timeout / 0 Error, 19/19 logics at 100% |
 | Z3 Parity (quickstart core subset, 88 benchmarks) | **88/88 (100%) Correct**, 8/8 logics at 100% |
 | Crates | 18 (16 crates plus the two `bench/` harnesses) |

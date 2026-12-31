@@ -5,7 +5,7 @@ All notable changes to OxiZ will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.5] - Unreleased
+## [0.3.5] - 2026-12-31
 
 ### Fixed
 
@@ -14,6 +14,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   answered `sat`, and other problems with such a term answered `unknown` when the model check caught the bad model.
   The constant is now distributed over the sum. A linear atom whose coefficients do not fit in 64 bits now answers
   `unknown`; the arithmetic used to be unchecked.
+- **The solver builds without `std`** (reported in [#51](https://github.com/cool-japan/oxiz/issues/51),
+  [#52](https://github.com/cool-japan/oxiz/issues/52) and [#53](https://github.com/cool-japan/oxiz/issues/53)).
+  `oxiz-sat`, `oxiz-theories` and `oxiz-solver` declared `no_std` support but did not compile with
+  `--no-default-features`. They now build for the host, `thumbv7em-none-eabihf` and `riscv32imac-unknown-none-elf`, and
+  so does the `oxiz` crate. `scripts/check_no_std.sh` checks all of them.
+
+### Added
+
+- **The SMT-LIB front end works without `std`**: `Context::execute_script`, and in `oxiz-core` the `smtlib`, `model` and
+  `ematching` modules. In `oxiz-theories` the relaxation-based nonlinear integer engine (`arithmetic::nla`, `nl_*`) does
+  too. On the 170 `bench/z3_parity` problems the build without `std` gives the answer Z3 gives on 169, and `unknown` on
+  one that needs `nlsat`. These still need `std`: `nlsat`, tactics, quantifier elimination, proofs, the Z3-compatible
+  API, timeouts and `enable_domain_first_branching`.
+
+### Verification
+
+- 11,039 workspace tests pass with all features (27 skipped), and 114 doc-tests (28 ignored). Two of the tests ran past
+  the 180 s limit on a busy machine and passed when run alone.
+- `bench/z3_parity` against Z3 4.15.4: 170 of 170 correct.
+- On 5,700 random scripts of linear arithmetic, compared with Z3, 0.3.4 answered 52 wrongly (each a wrong `sat`) and
+  0.3.5 none. Of the scripts, 1,200 were run on the release tree and 4,500 before the `no_std` change.
 
 ## [0.3.4] - 2026-10-08
 
@@ -1231,6 +1252,7 @@ OxiZ 0.1.0 marks the first public release of a Pure Rust SMT solver achieving ~9
   - Complete Unicode character theory
   - Python bindings
 
+[0.3.5]: https://github.com/cool-japan/oxiz/releases/tag/v0.3.5
 [0.3.4]: https://github.com/cool-japan/oxiz/releases/tag/v0.3.4
 [0.3.3]: https://github.com/cool-japan/oxiz/releases/tag/v0.3.3
 [0.3.2]: https://github.com/cool-japan/oxiz/releases/tag/v0.3.2

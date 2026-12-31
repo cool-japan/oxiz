@@ -244,9 +244,9 @@ impl CubeGenerator {
                 .max(avg_activity_sum)
         };
 
-        let extra_depth = (activity_sum / avg_activity_sum).log2().max(0.0);
+        let extra_depth = libm::log2(activity_sum / avg_activity_sum).max(0.0);
         let guided_depth = self.config.max_depth as f64 + extra_depth;
-        guided_depth.ceil().max(self.config.min_cube_size as f64) as usize
+        libm::ceil(guided_depth).max(self.config.min_cube_size as f64) as usize
     }
 
     /// Selects the best variable to split on based on the strategy.

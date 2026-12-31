@@ -32,11 +32,12 @@
 //! than axiomatised. Index values must be numeric; anything else is outside
 //! the grammar and answers `None`.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_bigint::BigInt;
 use num_rational::BigRational;
 use num_traits::{One, Signed, Zero};
 use oxiz_core::ast::{TermId, TermKind, TermManager};
-use std::collections::{BTreeMap, HashMap};
 
 /// A value in a candidate interpretation.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -216,7 +217,7 @@ fn congruence_holds(
     memo: &HashMap<TermId, Value>,
 ) -> bool {
     let mut groups: Vec<(oxiz_core::interner::Spur, Vec<Value>, Value)> = Vec::new();
-    let mut seen: std::collections::HashSet<TermId> = std::collections::HashSet::new();
+    let mut seen: HashSet<TermId> = HashSet::new();
     let mut stack: Vec<TermId> = formulas.to_vec();
     while let Some(id) = stack.pop() {
         if !seen.insert(id) {

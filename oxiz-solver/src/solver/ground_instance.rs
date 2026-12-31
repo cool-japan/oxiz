@@ -81,9 +81,10 @@
 //! all; it is now [`Solver::array_refinement_round`], called from both the
 //! ground and the quantified candidate-model paths.  See that method.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{TermId, TermKind, TermManager};
 use oxiz_core::sort::SortKind;
-use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::Solver;
 use super::array_axioms::ground_children;

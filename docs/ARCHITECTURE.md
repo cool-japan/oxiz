@@ -1,6 +1,6 @@
 # OxiZ Architecture
 
-**Last Updated:** 2026-10-08 (v0.3.4)
+**Last Updated:** 2026-12-31 (v0.3.5)
 
 ## 1. Project Overview
 
@@ -9,8 +9,8 @@
 OxiZ is a next-generation **Satisfiability Modulo Theories (SMT) solver** written entirely in pure Rust. It implements a modular CDCL(T) architecture that closely follows the design of Z3 while leveraging Rust's safety guarantees and modern features.
 
 **Project Statistics** (measured via `tokei`/`cargo nextest` at the time of this update — see `README.md` for the always-current figures):
-- 513,849 lines of production Rust code (638,596 total including comments/blank lines, 1,443 files)
-- 11,036 tests passing, 27 skipped (`cargo nextest run --workspace --all-features`), plus 114 doc-tests
+- 514,018 lines of production Rust code (638,764 total including comments/blank lines, 1,445 files)
+- 11,039 tests passing, 27 skipped (`cargo nextest run --workspace --all-features`), plus 114 doc-tests
 - 18 workspace crates (`cargo metadata`)
 - Z3 parity is honestly measured per-logic, not a single percentage — 170/170 Correct, 0 Wrong, 0 Inconclusive, 0 Timeout, 0 Error on the extended 19-logic / 170-benchmark differential suite (`bench/z3_parity`) against a real z3 4.15.4 binary under the honest comparator (`Unknown` never counts as a match), with all 19 logic families at 100% of that suite. That is a statement about the differential parity suite, not a blanket "100% Z3 compatibility" claim; see `README.md`'s "Z3 Parity" section for the full breakdown before relying on any summary number
 

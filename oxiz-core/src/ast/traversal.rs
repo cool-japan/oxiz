@@ -431,6 +431,30 @@ pub fn contains_term(haystack: TermId, needle: TermId, manager: &TermManager) ->
     checker.found
 }
 
+/// Check if a term contains any quantifiers
+#[must_use]
+pub fn contains_quantifier(term_id: TermId, manager: &TermManager) -> bool {
+    struct QuantifierChecker {
+        found: bool,
+    }
+
+    impl TermVisitor for QuantifierChecker {
+        fn visit_pre(&mut self, term_id: TermId, manager: &TermManager) -> VisitorAction {
+            if let Some(term) = manager.get(term_id)
+                && matches!(term.kind, TermKind::Forall { .. } | TermKind::Exists { .. })
+            {
+                self.found = true;
+                return VisitorAction::Stop;
+            }
+            VisitorAction::Continue
+        }
+    }
+
+    let mut checker = QuantifierChecker { found: false };
+    let _ = traverse(term_id, manager, &mut checker);
+    checker.found
+}
+
 /// Map a function over all subterms (bottom-up).
 ///
 /// `f` is offered every subterm (post-order, each visited once); returning

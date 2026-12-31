@@ -1,6 +1,6 @@
 # oxiz-wasm TODO
 
-Last Updated: 2026-10-08 (v0.3.4)
+Last Updated: 2026-12-31 (v0.3.5)
 
 ## Progress
 

@@ -28,7 +28,7 @@ use oxiz_math::polynomial::Polynomial;
 use oxiz_math::interval::Interval;
 ```
 
-## Status (v0.3.4)
+## Status (v0.3.5)
 
 | Metric | Value |
 |:-------|:------|

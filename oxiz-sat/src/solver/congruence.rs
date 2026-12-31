@@ -29,7 +29,6 @@
 //! there).
 
 use super::*;
-use rustc_hash::FxHashMap;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 enum GateKind {

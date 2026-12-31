@@ -91,6 +91,8 @@
 //! handed an explanation that omits its hypotheses.
 
 use super::{BvSolver, ComparisonKey};
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::TermId;
 use oxiz_sat::{Lit, SolverResult, Var};
 use smallvec::SmallVec;

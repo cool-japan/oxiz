@@ -298,6 +298,7 @@ impl Solver {
 
         // Notify external heuristic of each conflict-involved variable with the
         // learned-clause LBD score.
+        #[cfg(feature = "std")]
         if let Some(ref ext) = self.config.external_branching
             && let Ok(mut h) = ext.lock()
         {
@@ -742,6 +743,7 @@ impl Solver {
 
         // Notify external heuristic of each conflict-involved variable with the
         // learned-clause LBD score.
+        #[cfg(feature = "std")]
         if let Some(ref ext) = self.config.external_branching
             && let Ok(mut h) = ext.lock()
         {

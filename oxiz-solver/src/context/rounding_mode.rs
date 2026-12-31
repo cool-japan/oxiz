@@ -36,6 +36,8 @@
 //! out of that list.
 
 use super::Context;
+#[allow(unused_imports)]
+use crate::prelude::*;
 use oxiz_core::ast::{RoundingMode, TermId};
 use oxiz_core::sort::SortId;
 

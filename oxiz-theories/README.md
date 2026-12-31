@@ -89,15 +89,15 @@ solver.assert_eq(bv_term_a, bv_term_b, reason);
 let result = solver.check()?;
 ```
 
-## Status (v0.3.4)
+## Status (v0.3.5)
 
 | Metric | Value |
 |:-------|:------|
-| Version | 0.3.4 |
+| Version | 0.3.5 |
 | Status | Stable |
 | Tests | 1,897 passing |
-| Release Date | 2026-10-08 |
-| Rust LoC | 72,513 (161 files) |
+| Release Date | 2026-12-31 |
+| Rust LoC | 72,520 (161 files) |
 | Public API items | 2,758 (recorded at 0.3.1) |
 
 0.3.1 soundness fixes to the bit-vector solver: three verified >64-bit

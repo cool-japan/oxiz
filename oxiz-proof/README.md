@@ -51,11 +51,11 @@ println!("{}", proof.to_alethe());
 (step t3 (cl false) :rule false_rule :premises (t2))
 ```
 
-## Status (v0.3.4)
+## Status (v0.3.5)
 
 | Metric | Value |
 |:-------|:------|
-| Version | 0.3.4 |
+| Version | 0.3.5 |
 | Status | Stable |
 | Tests | 736 passing |
 | Rust LoC | 25,432 (64 files) |

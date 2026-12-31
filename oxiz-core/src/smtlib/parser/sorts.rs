@@ -6,7 +6,6 @@ use crate::error::{OxizError, Result};
 #[allow(unused_imports)]
 use crate::prelude::*;
 use crate::sort::SortId;
-use std::cell::Cell;
 
 /// Maximum recursive nesting depth accepted by [`Parser::parse_sort`].
 /// Mirrors the identical guard on [`Parser::parse_term`] in `terms.rs`:
@@ -15,22 +14,6 @@ use std::cell::Cell;
 /// overflow the native call stack; once this bound is exceeded we surface an
 /// honest [`OxizError::ParseError`] instead of aborting the process.
 const MAX_SORT_PARSE_DEPTH: u32 = 512;
-
-thread_local! {
-    /// Current recursion depth of [`Parser::parse_sort`] on this thread.
-    static SORT_PARSE_DEPTH: Cell<u32> = const { Cell::new(0) };
-}
-
-/// RAII guard that decrements the [`SORT_PARSE_DEPTH`] counter when it
-/// leaves scope, including on error unwinding, so the depth stays accurate
-/// across every return path of `parse_sort`.
-struct SortDepthGuard;
-
-impl Drop for SortDepthGuard {
-    fn drop(&mut self) {
-        SORT_PARSE_DEPTH.with(|d| d.set(d.get().saturating_sub(1)));
-    }
-}
 
 impl<'a> Parser<'a> {
     /// Expect a closing parenthesis ')'
@@ -363,19 +346,16 @@ impl<'a> Parser<'a> {
     /// that deeply nested sort input cannot overflow the stack; see
     /// [`MAX_SORT_PARSE_DEPTH`].
     pub(super) fn parse_sort(&mut self) -> Result<SortId> {
-        let depth = SORT_PARSE_DEPTH.with(|d| {
-            let next = d.get().saturating_add(1);
-            d.set(next);
-            next
-        });
-        let _guard = SortDepthGuard;
-        if depth > MAX_SORT_PARSE_DEPTH {
+        if self.sort_depth >= MAX_SORT_PARSE_DEPTH {
             return Err(OxizError::ParseError {
                 position: self.lexer.position(),
                 message: "sort nesting too deep".to_string(),
             });
         }
-        self.parse_sort_inner()
+        self.sort_depth += 1;
+        let sort = self.parse_sort_inner();
+        self.sort_depth -= 1;
+        sort
     }
 
     /// Inner sort parser; callers must go through [`Parser::parse_sort`] so

@@ -118,7 +118,6 @@ mod nelson_oppen;
 mod optimization;
 pub mod resource_limits;
 mod simplify;
-#[cfg(feature = "std")]
 pub mod skolemization;
 mod solver;
 

@@ -12,6 +12,7 @@ keywords = ["smt", "solver", "cdcl"]
 categories = ["algorithms"]
 
 [dependencies]
+libm.workspace = true
 oxiz-core = { workspace = true, default-features = false }
 oxiz-sat = { workspace = true, default-features = false }
 oxiz-theories = { workspace = true, default-features = false }

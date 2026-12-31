@@ -55,6 +55,7 @@ mod no_std_interner {
     /// A string interner that stores strings and returns compact keys.
     ///
     /// Compatible with `lasso::Rodeo` API surface.
+    #[derive(Default)]
     pub struct Rodeo {
         strings: Vec<String>,
         map: FxHashMap<String, Spur>,
@@ -65,15 +66,6 @@ mod no_std_interner {
             f.debug_struct("Rodeo")
                 .field("len", &self.strings.len())
                 .finish()
-        }
-    }
-
-    impl Default for Rodeo {
-        fn default() -> Self {
-            Self {
-                strings: Vec::new(),
-                map: FxHashMap::default(),
-            }
         }
     }
 

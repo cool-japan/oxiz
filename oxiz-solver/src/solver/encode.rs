@@ -903,33 +903,25 @@ impl Solver {
             .is_some_and(|t| matches!(t.kind, TermKind::Exists { .. }));
 
         if body_is_exists {
-            #[cfg(feature = "std")]
-            {
-                // Seeded from the solver-wide counter: a fresh context always
-                // starts at `sk!0` / `skf!0`, so two Skolemized quantifiers
-                // would otherwise share one witness symbol — a strengthening
-                // that can turn `sat` into `unsat`.
-                let mut sk_ctx =
-                    crate::skolemization::SkolemizationContext::with_first_id(self.next_skolem_id);
-                let skolem_result = sk_ctx.skolemize(manager, term);
-                self.next_skolem_id = sk_ctx.skolem_count();
-                if let Ok(skolemized) = skolem_result {
-                    self.mbqi.add_quantifier(skolemized, manager);
-                    let _ = self.ematch_engine.register_quantifier(skolemized, manager);
+            // Seeded from the solver-wide counter: a fresh context always
+            // starts at `sk!0` / `skf!0`, so two Skolemized quantifiers
+            // would otherwise share one witness symbol — a strengthening
+            // that can turn `sat` into `unsat`.
+            let mut sk_ctx =
+                crate::skolemization::SkolemizationContext::with_first_id(self.next_skolem_id);
+            let skolem_result = sk_ctx.skolemize(manager, term);
+            self.next_skolem_id = sk_ctx.skolem_count();
+            if let Ok(skolemized) = skolem_result {
+                self.mbqi.add_quantifier(skolemized, manager);
+                let _ = self.ematch_engine.register_quantifier(skolemized, manager);
 
-                    // Also collect Skolem function application terms from the
-                    // Skolemized body as MBQI candidates.  These terms (e.g.
-                    // sk(x)) must appear in the candidate pool so that other
-                    // universal quantifiers can be instantiated with them.
-                    self.collect_skolem_candidates(skolemized, manager);
-                } else {
-                    // Skolemization failed — fall back to original
-                    self.mbqi.add_quantifier(term, manager);
-                    let _ = self.ematch_engine.register_quantifier(term, manager);
-                }
-            }
-            #[cfg(not(feature = "std"))]
-            {
+                // Also collect Skolem function application terms from the
+                // Skolemized body as MBQI candidates.  These terms (e.g.
+                // sk(x)) must appear in the candidate pool so that other
+                // universal quantifiers can be instantiated with them.
+                self.collect_skolem_candidates(skolemized, manager);
+            } else {
+                // Skolemization failed — fall back to original
                 self.mbqi.add_quantifier(term, manager);
                 let _ = self.ematch_engine.register_quantifier(term, manager);
             }

@@ -43,7 +43,8 @@
 //! formula would need none of this care and would only inflate the SAT
 //! problem for no soundness gain.
 
-use rustc_hash::{FxHashMap, FxHashSet};
+#[allow(unused_imports)]
+use crate::prelude::*;
 
 use super::bool_euf_encoding::collect_ground_subterms;
 use super::*;

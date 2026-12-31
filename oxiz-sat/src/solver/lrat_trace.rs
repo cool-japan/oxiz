@@ -95,6 +95,7 @@ impl Solver {
     /// clause added before tracing was enabled has no id a later hint could
     /// ever reference. Returns an error rather than silently producing an
     /// incomplete proof if the solver already has clauses or variables.
+    #[cfg(feature = "std")]
     pub fn enable_lrat_proof(&mut self, path: impl AsRef<std::path::Path>) -> std::io::Result<()> {
         if self.num_vars > 0 || self.clauses.iter_ids().next().is_some() {
             return Err(std::io::Error::other(

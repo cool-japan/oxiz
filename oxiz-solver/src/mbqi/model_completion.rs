@@ -772,7 +772,7 @@ impl ModelCompleter {
         // Build function interpretations
         for (func_name, entries) in func_entries {
             match model.function_interps.entry(func_name) {
-                std::collections::hash_map::Entry::Occupied(mut occupied) => {
+                crate::prelude::hash_map::Entry::Occupied(mut occupied) => {
                     // Already have an interpretation; just add entries
                     let interp = occupied.get_mut();
                     for (_domain, _range, args, result) in entries {
@@ -782,7 +782,7 @@ impl ModelCompleter {
                         }
                     }
                 }
-                std::collections::hash_map::Entry::Vacant(vacant) => {
+                crate::prelude::hash_map::Entry::Vacant(vacant) => {
                     if let Some((domain, range, first_args, first_result)) = entries.first() {
                         // Create new interpretation
                         let mut interp =

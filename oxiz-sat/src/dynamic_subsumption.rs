@@ -305,6 +305,7 @@ impl DynamicSubsumption {
 
         #[cfg(feature = "std")]
         let start = oxiz_time::Instant::now();
+        #[cfg_attr(not(feature = "std"), allow(unused_mut))]
         let mut results = Vec::new();
 
         // Check all learned clauses against each other

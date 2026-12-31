@@ -83,11 +83,12 @@
 //! wrong `sat` at 258 s with the gate at 5 s and `unsat` at 254 s with the
 //! gate raised) is preserved in that constant's own documentation.
 
+#[allow(unused_imports)]
+use crate::prelude::*;
+use core::ops::RangeInclusive;
 use num_traits::ToPrimitive;
 use oxiz_core::ast::TermManager;
 use oxiz_sat::Lit;
-use rustc_hash::FxHashMap;
-use std::ops::RangeInclusive;
 
 use super::Solver;
 use super::int_range_lp::RootLevelLp;

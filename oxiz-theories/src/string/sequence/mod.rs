@@ -1095,7 +1095,7 @@ impl SeqRewriter {
         /// fixed when the frame is built, so the operand is always present;
         /// the empty literal keeps the impossible case from being written as
         /// an `expect`.
-        fn operand(operands: &mut std::vec::IntoIter<SeqExpr>) -> SeqExpr {
+        fn operand(operands: &mut <Vec<SeqExpr> as IntoIterator>::IntoIter) -> SeqExpr {
             operands
                 .next()
                 .unwrap_or_else(|| SeqExpr::Literal(String::new()))

@@ -38,11 +38,12 @@
 //! answer. No wall-clock or thread-local state participates.
 
 use crate::nl_eval::{Interpretation, holds_under};
+#[allow(unused_imports)]
+use crate::prelude::*;
 use num_bigint::BigInt;
 use num_rational::BigRational;
 use num_traits::{One, Signed, ToPrimitive, Zero};
 use oxiz_core::ast::{TermId, TermKind, TermManager};
-use std::collections::HashMap;
 
 /// How much work a search may spend before conceding.
 #[derive(Debug, Clone, Copy)]
@@ -294,7 +295,7 @@ impl WitnessBuilder for PlainWitness {
 
 /// Extra terms the search may treat as polynomial unknowns even though their
 /// head is not a variable — array reads, for example.
-pub type Unknowns = std::collections::HashSet<TermId>;
+pub type Unknowns = HashSet<TermId>;
 
 /// Search for an integer assignment satisfying `assertions`.
 ///
@@ -971,7 +972,7 @@ impl<'a> PolyParser<'a> {
     /// final verification.
     fn collect_constraints(&mut self, term: TermId, out: &mut Vec<Constraint>) {
         let mut work: Vec<(TermId, bool)> = vec![(term, true)];
-        let mut seen: std::collections::HashSet<(TermId, bool)> = std::collections::HashSet::new();
+        let mut seen: HashSet<(TermId, bool)> = HashSet::new();
         while let Some((current, positive)) = work.pop() {
             if !seen.insert((current, positive)) {
                 continue;
