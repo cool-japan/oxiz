@@ -708,7 +708,7 @@ fn extract_linear_terms_deep_sub_chain_on_a_small_stack() {
                 &manager,
             );
 
-            assert_eq!(ok, Some(()), "a deep Sub chain is linear");
+            assert_eq!(ok, Ok(()), "a deep Sub chain is linear");
             assert_eq!(
                 terms.as_slice(),
                 &[(x, Rational64::from_integer(1))],
@@ -763,7 +763,7 @@ fn extract_linear_terms_deep_nested_mul_on_a_small_stack() {
                 &manager,
             );
 
-            assert_eq!(ok, Some(()), "x multiplied by 1 at any depth is linear");
+            assert_eq!(ok, Ok(()), "x multiplied by 1 at any depth is linear");
             assert_eq!(
                 terms.as_slice(),
                 &[(x, Rational64::from_integer(1))],
@@ -814,7 +814,7 @@ fn extract_linear_terms_semantic_pins() {
     let sum = manager.mk_add([two_x, y_minus_1]);
     let expr = manager.mk_sub(sum, neg_z);
     let (ok, terms, constant) = run(&manager, expr);
-    assert_eq!(ok, Some(()));
+    assert_eq!(ok, Ok(()));
     assert_eq!(
         terms.as_slice(),
         &[
@@ -830,29 +830,53 @@ fn extract_linear_terms_semantic_pins() {
     let three = manager.mk_int(3);
     let const_prod = manager.mk_mul([three, two]);
     let (ok, terms, constant) = run(&manager, const_prod);
-    assert_eq!(ok, Some(()));
+    assert_eq!(ok, Ok(()));
     assert!(terms.is_empty());
     assert_eq!(constant, Rational64::from_integer(6));
 
-    // Nonlinear rejects (all `None`, exactly as before):
+    // Nonlinear rejects (all errors, exactly as before):
     // two variable factors,
     let xy = manager.mk_mul([x, y]);
-    assert_eq!(run(&manager, xy).0, None, "x*y is nonlinear");
+    assert_eq!(
+        run(&manager, xy).0,
+        Err(LinearParseError::NotLinear),
+        "x*y is nonlinear"
+    );
     // a factor that is linear-with-offset,
     let one_plus_x = manager.mk_add([one, x]);
     let offset_prod = manager.mk_mul([one_plus_x, y]);
-    assert_eq!(run(&manager, offset_prod).0, None, "(1+x)*y is nonlinear");
-    // and a multi-variable factor.
+    assert_eq!(
+        run(&manager, offset_prod).0,
+        Err(LinearParseError::NotLinear),
+        "(1+x)*y is nonlinear"
+    );
+    // The constant is distributed over a factor with several terms or an offset.
     let x_plus_y = manager.mk_add([x, y]);
     let multi_prod = manager.mk_mul([x_plus_y, two]);
+    let (ok, terms, constant) = run(&manager, multi_prod);
+    assert_eq!(ok, Ok(()), "(x+y)*2 is linear");
     assert_eq!(
-        run(&manager, multi_prod).0,
-        None,
-        "(x+y)*2 has a multi-variable factor and was always rejected"
+        terms.as_slice(),
+        &[
+            (x, Rational64::from_integer(2)),
+            (y, Rational64::from_integer(2)),
+        ]
     );
+    assert!(constant.is_zero());
+    let three_offset = manager.mk_mul([three, one_plus_x]);
+    let nested = manager.mk_mul([two, three_offset]);
+    let (ok, terms, constant) = run(&manager, nested);
+    assert_eq!(ok, Ok(()), "2*(3*(1+x)) is linear");
+    assert_eq!(terms.as_slice(), &[(x, Rational64::from_integer(6))]);
+    assert_eq!(constant, Rational64::from_integer(6));
+
+    // A number that does not fit is reported and does not wrap around.
+    let big = manager.mk_int(i64::MAX);
+    let too_big = manager.mk_mul([big, three_offset]);
+    assert_eq!(run(&manager, too_big).0, Err(LinearParseError::Overflow));
 
     // Failure leaves the caller's buffers untouched (the recursive version
-    // left partial writes; the only caller discards them on None, so the
+    // left partial writes; the only caller discards them on an error, so the
     // cleaner behaviour is safe — pin it so it stays deliberate).
     let mut terms: SmallVec<[(TermId, Rational64); 4]> = SmallVec::new();
     let mut constant = Rational64::zero();
@@ -865,7 +889,7 @@ fn extract_linear_terms_semantic_pins() {
         &mut constant,
         &manager,
     );
-    assert_eq!(ok, None);
+    assert_eq!(ok, Err(LinearParseError::NotLinear));
     assert_eq!(terms.as_slice(), &[pre_seeded]);
     assert!(constant.is_zero());
 }

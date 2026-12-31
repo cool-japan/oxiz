@@ -11,6 +11,7 @@ use super::trail::TrailOp;
 use super::types::{ArithConstraintType, Constraint, NamedAssertion, Polarity, UnsatCore};
 
 mod arith_atom_parse;
+pub(in crate::solver) use arith_atom_parse::LinearParseError;
 mod binder_row;
 pub(super) mod bool_euf_encoding;
 mod exists_skolem;

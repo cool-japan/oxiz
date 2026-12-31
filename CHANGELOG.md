@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.5] - Unreleased
 
+### Fixed
+
+- **Wrong `sat`: a constant times a sum was not read as linear.** `(* 240 (+ k 1))` was rejected as nonlinear, so the
+  comparison around it reached the SAT layer as a free Boolean. `(<= d (* 240 (+ k 1)))` with `(> d (* 240 (+ k 1)))`
+  answered `sat`, and other problems with such a term answered `unknown` when the model check caught the bad model.
+  The constant is now distributed over the sum. A linear atom whose coefficients do not fit in 64 bits now answers
+  `unknown`; the arithmetic used to be unchecked.
+
 ## [0.3.4] - 2026-10-08
 
 Another soundness release, this one found from outside. [cargo-formal](https://github.com/cool-japan/cargo-formal) — a Cargo subcommand for formal verification of Rust that uses OxiZ as its SMT backend — ran a capability probe and a differential conformance suite against 0.3.3 and came back with wrong verdicts in two independent bit-vector families — a third turned up while they were being fixed — plus a set of quality defects. **The wrong verdicts are the worst class of SMT bug.** `(= a #x0f)` together with `(not (and (bvule a #x0f) (bvule a #x10)))` answered `sat`, at a rate of 4.8–9.2 % of randomly generated unsatisfiable width-8 formulas in the first campaign — and 13.3 % (846 of 6,341) in the later one, whose blocks are independently seeded and whose trial population is therefore the one the measurement section reports — and changing `:random-seed` moved *which* formulas were wrong without moving the rate, so re-seeding was never a workaround. Any nested `bvsub`/`bvneg` over a free bit-vector wider than 64 bits was wrong in **both** directions, returning `sat` for unsatisfiable goals and, worse, `unsat` — a false proof — for satisfiable ones. Both are fixed at the root, each with an independent second line of defence. Two further push/pop defects — a learned clause outliving the scope that entailed it, and a bare `push`/`pop` discarding a contradiction proved before the `push` — were found by re-running that same differential generator with independent per-block seeds, and are fixed here too; it now reports 0 wrong `sat`, 0 wrong `unsat` and 0 `unknown` across 24,054 verdicts at width 8 (see the measurement section for the before numbers). Alongside those, `:timeout` and `:max-conflicts` stopped being advisory during a bit-blasted solve, `:max-decisions` started doing anything at all, and the SMT-LIB 2.7 bit-vector overflow predicates arrived.
